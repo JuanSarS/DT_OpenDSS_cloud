@@ -1,0 +1,11 @@
+! ASSUMED synthetic fixture, not a real feeder or manuscript data.
+Clear
+New Circuit.fixture bus1=source basekv=12.47 pu=1 phases=3
+New Line.head bus1=source bus2=mid phases=3 length=1 units=mi r1=0.1 x1=0.1 faultrate=0.1 pctperm=100 repair=2 normamps=100
+New Line.tail bus1=mid bus2=load phases=3 length=1 units=mi r1=0.1 x1=0.1 faultrate=0.2 pctperm=100 repair=3 normamps=100
+New Fuse.protection monitoredobj=Line.head switchedobj=Line.head ratedcurrent=500
+New Load.customer bus1=load phases=3 kv=12.47 kw=100 pf=0.95 numcust=10
+New EnergyMeter.meter element=Line.head terminal=1
+Set VoltageBases=[12.47]
+CalcVoltageBases
+Solve

@@ -19,6 +19,7 @@ from packages.contracts.interactive import (
     InteractiveStepResult, IntervalCommand, ModeCommand, NetworkBranch, RunReference, StepCommand,
     SwitchCommand, SwitchOperation, SwitchState, WorkerInitialize, WorkerInteractiveCommand,
     WorkerInteractiveReply, WorkerProbe, WorkerStep, WorkerStop, WorkerSwitch, WorkerSwitches,
+    WorkerReliability, ReliabilityCommand, WorkerStorage, StorageCommand, StorageResult,
 )
 from packages.contracts.models import SimulationStatus
 
@@ -49,6 +50,7 @@ class InteractiveRun:
     steps: list[InteractiveStepResult] = field(default_factory=list)
     step_commands: dict[UUID, tuple[str, int, InteractiveStepResult]] = field(default_factory=dict)
     switch_commands: dict[UUID, SwitchOperation] = field(default_factory=dict)
+    storage_commands: dict[UUID, tuple[str, str, str, float, int, StorageResult]] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         self.total_steps = self.request.to_config().total_steps
@@ -216,6 +218,40 @@ class InteractiveService:
             if session.interactive is not None and session.interactive.phase in ACTIVE_PHASES:
                 raise InteractiveConflict("Ya existe un QSTS activo. Deténgalo o reinícielo.")
             return await self._initialize(session, request)
+
+    async def reliability(self, session_id: str, command: ReliabilityCommand, user: str, admin: bool):
+        session = self.read(session_id, user, admin)
+        async with session.lock:
+            self._permission(session, user, admin, owner=False)
+            run = self._run(session, command)
+            reply = await self._worker(session, run, WorkerReliability(run_id=run.run_id, inputs=command.inputs))
+            if reply.reliability is None:
+                raise InteractiveContextLost("El worker no confirmó el cálculo de confiabilidad.")
+            return reply.reliability
+
+    async def storage(self, session_id: str, element: str, command: StorageCommand, user: str, admin: bool):
+        session = self.read(session_id, user, admin)
+        async with session.lock:
+            self._permission(session, user, admin, owner=False)
+            run = self._run(session, command)
+            key = (user, element.casefold(), command.bus.casefold(), command.kw, command.expected_step)
+            previous = run.storage_commands.get(command.command_id)
+            if previous is not None:
+                if previous[:5] != key:
+                    raise InteractiveConflict("El identificador ya corresponde a otra operación.")
+                return previous[5]
+            self._active(run)
+            if command.expected_step != run.completed or len(run.storage_commands) >= 10_000:
+                raise InteractiveConflict("El paso cambió o se alcanzó el límite de operaciones.")
+            reply = await self._worker(session, run, WorkerStorage(run_id=run.run_id, expected_step=run.completed,
+                element=element, bus=command.bus, kw=command.kw))
+            if reply.storage is None:
+                raise InteractiveContextLost("El worker no confirmó la consigna.")
+            run.storage_commands[command.command_id] = (*key, reply.storage)
+            if reply.storage.status == "APPLIED":
+                run.results_stale = run.latest is not None
+                await self._publish(session, "interactive_state")
+            return reply.storage
 
     async def transition(
         self, session_id: str, command: RunReference, action: Literal["run", "pause", "resume", "interval", "mode", "stop", "restart"],

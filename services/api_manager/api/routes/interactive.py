@@ -12,7 +12,10 @@ from packages.contracts.interactive import (
     InteractiveStart, InteractiveState, InteractiveStepResponse, InteractiveStepResult, IntervalCommand,
     ModeCommand, NetworkBranch, Participant, ParticipantUpdate, RunReference, StepCommand,
     SwitchCommand, SwitchOperation, SwitchState,
+    ReliabilityCommand, StorageCommand, StorageResult,
 )
+from packages.contracts.reliability import ReliabilityResult, ThermalHistoryRequest
+from packages.simulation_core.thermal_history import AssetStressHistory, stress_from_qsts
 from services.api_manager.auth.dependencies import CurrentUser
 from services.api_manager.auth.users import load_users
 from services.api_manager.orchestration.container import simulation_service
@@ -59,6 +62,30 @@ controls = APIRouter(
     prefix="/controls", tags=["Interruptores"], route_class=InteractiveRoute,
     responses={503: {"description": "No se pudo confirmar el estado eléctrico en el worker."}},
 )
+
+
+@router.post("/reliability/evaluate", response_model=ReliabilityResult, tags=["Confiabilidad"])
+async def reliability(session_id: str, command: ReliabilityCommand, user: CurrentUser) -> ReliabilityResult:
+    return await simulation_service.interactive.reliability(session_id, command, user.username, user.role == "admin")
+
+
+@router.post("/controls/storage/{element:path}", response_model=StorageResult, tags=["DER"])
+async def storage(session_id: str, element: str, command: StorageCommand, user: CurrentUser) -> StorageResult:
+    return await simulation_service.interactive.storage(session_id, element, command, user.username, user.role == "admin")
+
+
+@router.post("/thermal-history", response_model=AssetStressHistory, tags=["Confiabilidad"])
+async def thermal_history(session_id: str, request: ThermalHistoryRequest, user: CurrentUser) -> AssetStressHistory:
+    session = simulation_service.interactive.read(session_id, user.username, user.role == "admin")
+    async with session.lock:
+        session = simulation_service.interactive.read(session_id, user.username, user.role == "admin")
+        run = session.interactive
+        if run is None or str(run.run_id) != request.run_id:
+            raise InteractiveConflict("La ejecución solicitada no está disponible.")
+        try:
+            return stress_from_qsts(run.steps, **request.model_dump(exclude={"run_id"}))
+        except ValueError as exc:
+            raise HTTPException(422, detail=str(exc)) from exc
 
 
 @qsts.post("/start", summary="Inicializar un QSTS interactivo")

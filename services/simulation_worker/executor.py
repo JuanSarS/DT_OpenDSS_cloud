@@ -10,7 +10,7 @@ from packages.common.custom_model_paths import CustomModelError
 from packages.contracts.errors import InteractiveConflict, InteractiveContextLost, SwitchNotFoundError
 from packages.contracts.interactive import (
     WorkerInitialize, WorkerInteractiveCommand, WorkerInteractiveReply, WorkerProbe, WorkerStep,
-    WorkerStop, WorkerSwitch, WorkerSwitches,
+    WorkerStop, WorkerSwitch, WorkerSwitches, WorkerReliability, WorkerStorage,
 )
 from packages.contracts.models import ModelSummary
 from packages.contracts.jobs import JobStatus, SimulationJob
@@ -18,6 +18,7 @@ from packages.contracts.progress import SimulationProgress
 from packages.contracts.results import SimulationResult
 from packages.simulation_core.engine import OpenDSSContextEngine, QSTSSequence
 from packages.simulation_core.custom_dss import custom_model_commands
+from packages.simulation_core.reliability import evaluate_reliability
 from packages.contracts.execution  import (
     ExecutorSessionInfo,
     ProgressHandler,
@@ -501,6 +502,8 @@ class LocalSimulationExecutor:
         if isinstance(command, WorkerProbe):
             return WorkerInteractiveReply()
         engine = runtime.engine
+        if isinstance(command, WorkerReliability):
+            return WorkerInteractiveReply(reliability=evaluate_reliability(engine._ctx, command.inputs))
         if isinstance(command, WorkerSwitches):
             return WorkerInteractiveReply(switches=[engine.switch_state(name) for name in run.catalog.values()])
         if isinstance(command, WorkerStop):
@@ -508,6 +511,8 @@ class LocalSimulationExecutor:
             return WorkerInteractiveReply()
         if not run.active or command.expected_step != run.sequence.completed:
             raise InteractiveConflict("El worker tiene un paso o estado distinto del solicitado.")
+        if isinstance(command, WorkerStorage):
+            return WorkerInteractiveReply(storage=engine.set_storage_power(command.element, command.bus, command.kw))
         if isinstance(command, WorkerSwitch):
             element = run.catalog.get(command.element.casefold())
             if element is None:

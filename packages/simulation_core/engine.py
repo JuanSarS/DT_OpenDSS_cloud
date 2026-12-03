@@ -4,6 +4,7 @@ import math
 import statistics
 import threading
 import time
+from datetime import datetime, timedelta, timezone
 from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
@@ -13,8 +14,9 @@ from altdss import altdss
 import psutil
 
 from packages.contracts.errors import SwitchNotFoundError
-from packages.contracts.interactive import InteractiveStepResult, NetworkBranch, SwitchAction, SwitchState
+from packages.contracts.interactive import InteractiveStepResult, NetworkBranch, SwitchAction, SwitchState, StorageResult
 from packages.contracts.models import (
+    AssetTelemetry,
     ComplexValue,
     ModelSummary,
     QSTSConfig,
@@ -112,6 +114,28 @@ class OpenDSSContextEngine:
     def set_load_multiplier(self, load_multiplier: float) -> None:
         self._ctx.Solution.LoadMult = load_multiplier
 
+    def set_storage_power(self, element: str, bus: str, kw: float) -> StorageResult:
+        if not element.casefold().startswith("storage."):
+            return StorageResult(status="NOT_SUPPORTED", element=element, requested_kw=kw)
+        matches = [s for s in self._ctx.Storage if s.Enabled and s.FullName().casefold() == element.casefold()]
+        if not matches:
+            return StorageResult(status="MISSING_DEVICE", element=element, requested_kw=kw)
+        storage = matches[0]
+        if storage.Bus1.split(".")[0].casefold() != bus.split(".")[0].casefold():
+            return StorageResult(status="NOT_SUPPORTED", element=element, requested_kw=kw, message="Bus mismatch")
+        if abs(kw) > storage.kWRated:
+            return StorageResult(status="NOT_SUPPORTED", element=element, requested_kw=kw, message="Exceeds kW rating")
+        storage.DispMode_str = "external"
+        storage.kW = kw
+        storage.State_str = "discharging" if kw > 0 else "charging" if kw < 0 else "idling"
+        # SolveSnap confirms electrical output without advancing the daily clock.
+        self._ctx.Solution.SolveSnap()
+        power = sum(storage.Powers()[:storage.NumPhases()])
+        capacity = float(storage.kWhRated)
+        return StorageResult(status="APPLIED", element=storage.FullName(), requested_kw=kw,
+            observed_kw=-float(power.real), soc_percent=100 * float(storage.kWhStored) / capacity if capacity > 0 else None,
+            state=storage.State_str, converged=bool(self._ctx.Solution.Converged))
+
     def model_summary(self, topology: str) -> ModelSummary:
         classic = self._ctx.to_dss_python()
         circuit = classic.ActiveCircuit
@@ -195,6 +219,27 @@ class OpenDSSContextEngine:
         sequence.completed += 1
         simulated_minutes = sequence.completed * sequence.config.step_minutes
         power = self._ctx.TotalPower()
+        extra = {}
+        if sequence.config.telemetry:
+            start = sequence.config.simulation_start + timedelta(minutes=(sequence.completed - 1) * sequence.config.step_minutes)
+            end = start + timedelta(minutes=sequence.config.step_minutes)
+            assets = []
+            for line in self._ctx.Line:
+                if not line.Enabled:
+                    continue
+                phases = line.NumPhases()
+                currents = [float(abs(value)) for value in line.Currents()[:phases]]
+                power_in = sum(line.Powers()[:phases])
+                losses = line.Losses()
+                rating = float(line.NormAmps)
+                assets.append(AssetTelemetry(asset_id=line.FullName(), bus_from=line.Bus1,
+                    bus_to=line.Bus2, currents_a=currents, rating_a=rating if rating > 0 else None,
+                    utilization=max(currents) / rating if rating > 0 and currents else None,
+                    power_kw=float(power_in.real), power_kvar=float(power_in.imag),
+                    losses_kw=float(losses.real) / 1000, losses_kvar=float(losses.imag) / 1000))
+            extra = dict(interval_start_utc=start.astimezone(timezone.utc), interval_end_utc=end.astimezone(timezone.utc),
+                         interval_start_local=start, duration_hours=sequence.config.step_minutes / 60,
+                         measured_at_utc=datetime.now(timezone.utc), assets=assets)
         return QSTSStepResult(
             step=sequence.completed,
             simulated_minutes=simulated_minutes,
@@ -210,6 +255,7 @@ class OpenDSSContextEngine:
             max_voltage_pu=max(voltage_pu) if voltage_pu else None,
             solution_iterations=int(self._ctx.Solution.Iterations),
             rss_mb=round(sequence.rss_mb, 3),
+            **extra,
         )
 
     def advance_interactive(self, sequence: QSTSSequence) -> InteractiveStepResult:

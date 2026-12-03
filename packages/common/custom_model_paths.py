@@ -8,6 +8,16 @@ STAGED_CUSTOM_TOPOLOGY = "custom-stage"
 STAGING_DIRECTORY = ".staging"
 MODEL_ID = re.compile(r"[0-9a-f]{32}")
 MODEL_EXTENSIONS = {".dss", ".csv", ".txt", ".dat", ".dbl", ".json"}
+_WINDOWS_DEVICE = re.compile(r"^(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|COM[1-9¹²³]|LPT[1-9¹²³])(?:\..*)?$", re.IGNORECASE)
+
+
+def _is_reserved_segment(part: str) -> bool:
+    # ntpath.isreserved was added in Python 3.13. Keep the same conservative
+    # rejection on supported 3.12 runtimes, including device names with suffixes.
+    checker = getattr(ntpath, "isreserved", None)
+    if checker is not None:
+        return checker(part)
+    return bool(part.endswith((" ", ".")) or _WINDOWS_DEVICE.fullmatch(part.split(":", 1)[0]))
 
 
 class CustomModelError(ValueError):
@@ -29,7 +39,7 @@ def relative_model_path(name: str, *, base: PurePosixPath | None = None) -> Pure
         if (
             not part
             or part.startswith(".")
-            or ntpath.isreserved(part)
+            or _is_reserved_segment(part)
         ):
             raise CustomModelError("La ruta contiene un segmento no permitido.")
         parts.append(part)

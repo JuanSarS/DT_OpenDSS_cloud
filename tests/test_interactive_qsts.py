@@ -1,4 +1,5 @@
 import time
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
 
@@ -83,6 +84,78 @@ def initialize(client, path, owner, **options):
 
 def step_body(run_id, expected_step):
     return {"run_id": run_id, "expected_step": expected_step, "command_id": str(uuid4())}
+
+
+def test_reliability_and_storage_routes_enforce_permissions_and_idempotency(lab):
+    client, users, _ = lab
+    path = create(client, users["owner"])
+    assert client.put(path + "/participants/viewer", headers=users["owner"], json={"role": "viewer"}).status_code == 200
+    run = initialize(client, path, users["owner"])
+    body = {**step_body(run["run_id"], 0), "bus": "missing", "kw": 10}
+    url = path + "/controls/storage/Storage.absent"
+    assert client.post(url, json=body, headers=users["viewer"]).status_code == 403
+    response = client.post(url, json=body, headers=users["owner"])
+    assert response.status_code == 200 and response.json()["status"] == "MISSING_DEVICE"
+    assert client.post(url, json=body, headers=users["owner"]).json() == response.json()
+    assert client.post(url, json={**body, "kw": 11}, headers=users["owner"]).status_code == 409
+    reliability = {"run_id": run["run_id"], "inputs": {"meter": "missing", "expected_customers": 1,
+        "source": "ASSUMED test", "assets": [{"element": "Line.foo", "fault_rate": 0.1,
+        "repair_hours": 2, "permanent_percent": 100}]}}
+    endpoint = path + "/reliability/evaluate"
+    assert client.post(endpoint, json=reliability, headers=users["viewer"]).status_code == 403
+    response = client.post(endpoint, json=reliability, headers=users["owner"])
+    assert response.status_code == 200 and response.json()["status"] == "MISSING_DATA"
+
+
+def test_telemetry_and_stress_are_available_through_interactive_routes(lab):
+    client, users, _ = lab
+    path = create(client, users["owner"])
+    state = initialize(client, path, users["owner"], telemetry=True,
+                       simulation_start="2026-01-01T00:00:00-05:00")
+    response = client.post(path + "/qsts/interactive/step", headers=users["owner"],
+                           json=step_body(state["run_id"], 0))
+    assert response.status_code == 200
+    step = response.json()["result"]
+    assert step["interval_start_utc"].startswith("2026-01-01T05:00:00")
+    asset = step["assets"][0]
+    assert asset["source"] == "OpenDSS" and asset["currents_a"]
+    request = {"run_id": state["run_id"], "asset_id": asset["asset_id"], "horizon_hours": 1 / 6,
+               "lambda_base": 0.1, "lambda_unit": "failures/mile/year",
+               "increment_per_overload_hour": 0.01, "calibration_source": "ASSUMED test"}
+    result = client.post(path + "/thermal-history", headers=users["owner"], json=request)
+    assert result.status_code == 200, result.text
+    assert result.json()["asset_id"] == asset["asset_id"]
+
+
+def test_storage_api_applies_and_reads_simulated_power(lab):
+    client, users, local = lab
+    path = create(client, users["owner"])
+    engine = local._sessions[path.rsplit("/", 1)[1]].engine
+    engine._ctx("New Storage.fixture bus1=sourcebus phases=3 kv=115 kwrated=50 kwhrated=100 %stored=80 dispmode=external")
+    run = initialize(client, path, users["owner"])
+    command = {**step_body(run["run_id"], 0), "bus": "sourcebus", "kw": 20}
+    response = client.post(path + "/controls/storage/Storage.fixture", headers=users["owner"], json=command)
+    assert response.status_code == 200, response.text
+    assert response.json()["status"] == "APPLIED"
+    assert response.json()["observed_kw"] == pytest.approx(20, abs=0.1)
+    assert response.json()["soc_percent"] == pytest.approx(80)
+
+
+def test_native_reliability_api_uses_session_worker_context(lab):
+    client, users, local = lab
+    path = create(client, users["owner"])
+    runtime = local._sessions[path.rsplit("/", 1)[1]]
+    runtime.engine.close()
+    runtime.engine = OpenDSSContextEngine(Path(__file__).parent / "fixtures" / "reliability" / "master.dss")
+    run = initialize(client, path, users["owner"])
+    body = {"run_id": run["run_id"], "inputs": {"meter": "meter", "expected_customers": 10,
+        "source": "ASSUMED synthetic fixture", "assets": [
+            {"element": "Line.head", "fault_rate": 0.1, "repair_hours": 2, "permanent_percent": 100},
+            {"element": "Line.tail", "fault_rate": 0.2, "repair_hours": 3, "permanent_percent": 100}]}}
+    response = client.post(path + "/reliability/evaluate", headers=users["owner"], json=body)
+    assert response.status_code == 200, response.text
+    assert response.json()["zone"]["saidi_hours_per_customer_year"] == pytest.approx(0.8)
+    assert response.json()["zone"]["saifi_interruptions_per_customer_year"] == pytest.approx(0.3)
 
 
 def get_until(client, url, actor, ready, timeout=6):

@@ -150,3 +150,6 @@ python .\scripts\build_evidence_index.py
 ## Nota importante del Entregable 2
 
 El texto recibido del Entregable 2 menciona explícitamente **Google Cloud Platform**. La infraestructura generada por este repositorio es AWS. Antes de presentar esa evidencia debe existir aprobación del cambio de proveedor o ajuste de redacción a nube pública/AWS. Véase `docs/deliverable_2/PROVIDER_ALIGNMENT_REQUIRED.md`.
+# Confiabilidad experimental
+
+La API interactiva incorpora evaluación zonal nativa, telemetría opcional de líneas, historial de estrés y una consigna de Storage simulado. Consulte [el contrato](docs/reliability/ENGINE_CONTRACT.md), [la validación](docs/reliability/VALIDACION.md) y [las limitaciones](docs/reliability/LIMITACIONES.md) antes de usar los resultados en un estudio.

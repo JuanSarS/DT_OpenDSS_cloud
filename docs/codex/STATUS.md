@@ -67,3 +67,6 @@ Rama local `codex/fix-collaboration-custom-models` sobre `7448c6e6d3f520a8d22bd3
 3. Ejecuta la simulación desde la cuenta propietaria y comprueba que la cuenta espectadora recibe el resultado. Al pulsar **Quitar acceso**, verifica que se cierra la sesión en el navegador del espectador.
 
 El usuario aceptó la corrección antes de iniciar la implementación interactiva.
+# Estado de continuidad — 2026-12-03
+
+Rama `codex/motor-opendss-confiabilidad`, base `661d325`. Cambios locales sin commit: evaluación nativa zonal de fixture, telemetría opcional de líneas, historial de estrés, consigna de Storage y rutas interactivas; compatibilidad de nombres reservados con Python 3.12. Regresión local: 101 passed, 1 warning. Ver `docs/reliability/VALIDACION.md` y `LIMITACIONES.md` para alcance y pendientes. No se ejecutaron acciones AWS ni push.

@@ -5,6 +5,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from packages.contracts.models import QSTSConfig, QSTSSolveRequest, QSTSStepResult
+from packages.contracts.reliability import ReliabilityInputs, ReliabilityResult
 
 IntervalSeconds = Annotated[float, Field(ge=0.1, le=3600, allow_inf_nan=False)]
 ExecutionMode = Literal["manual", "automatic"]
@@ -150,8 +151,41 @@ class WorkerProbe(RunReference):
     type: Literal["probe"] = "probe"
 
 
+class WorkerReliability(RunReference):
+    type: Literal["reliability"] = "reliability"
+    inputs: ReliabilityInputs
+
+
+class ReliabilityCommand(RunReference):
+    inputs: ReliabilityInputs
+
+
+class StorageCommand(StepCommand):
+    bus: str = Field(min_length=1)
+    kw: float = Field(allow_inf_nan=False, description="Positive discharge, negative charge")
+
+
+class StorageResult(BaseModel):
+    status: Literal["APPLIED", "MISSING_DEVICE", "NOT_SUPPORTED"]
+    element: str
+    requested_kw: float
+    observed_kw: float | None = None
+    soc_percent: float | None = None
+    state: str | None = None
+    converged: bool | None = None
+    message: str | None = None
+
+
+class WorkerStorage(RunReference):
+    type: Literal["storage"] = "storage"
+    expected_step: int = Field(ge=0)
+    element: str
+    bus: str
+    kw: float = Field(allow_inf_nan=False)
+
+
 WorkerInteractiveCommand = Annotated[
-    WorkerInitialize | WorkerStep | WorkerSwitches | WorkerSwitch | WorkerStop | WorkerProbe,
+    WorkerInitialize | WorkerStep | WorkerSwitches | WorkerSwitch | WorkerStop | WorkerProbe | WorkerReliability | WorkerStorage,
     Field(discriminator="type"),
 ]
 
@@ -161,3 +195,5 @@ class WorkerInteractiveReply(BaseModel):
     branches: list[NetworkBranch] | None = None
     result: InteractiveStepResult | None = None
     switch: SwitchState | None = None
+    reliability: ReliabilityResult | None = None
+    storage: StorageResult | None = None

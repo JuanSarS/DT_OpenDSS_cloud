@@ -85,6 +85,8 @@ class SolveResponse(BaseModel):
 
 
 class QSTSSolveRequest(BaseModel):
+    telemetry: bool = False
+    simulation_start: datetime | None = None
     duration_hours: float = Field(
         default=24.0,
         gt=0.0,
@@ -125,6 +127,8 @@ class QSTSSolveRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_profile_values(self) -> "QSTSSolveRequest":
+        if self.telemetry and (self.simulation_start is None or self.simulation_start.utcoffset() is None):
+            raise ValueError("telemetry requiere simulation_start con zona horaria")
         raw_steps = self.duration_hours * 60.0 / self.step_minutes
         total_steps = round(raw_steps)
         if total_steps < 1 or abs(raw_steps - total_steps) > 1e-9:
@@ -152,6 +156,8 @@ class QSTSSolveRequest(BaseModel):
             profile_source=self.profile_source,
             load_multiplier=self.load_multiplier or 1.0,
             load_multipliers=self.load_multipliers,
+            telemetry=self.telemetry,
+            simulation_start=self.simulation_start,
         )
 
 
@@ -200,6 +206,8 @@ class QSTSSolveResponse(BaseModel):
 
 
 class QSTSConfig(BaseModel):
+    telemetry: bool = False
+    simulation_start: datetime | None = None
     duration_hours: float = Field(default=24.0, gt=0.0)
     step_minutes: float = Field(default=5.0, gt=0.0)
     profile_source: Literal[
@@ -218,6 +226,8 @@ class QSTSConfig(BaseModel):
 
     @model_validator(mode="after")
     def validate_profile(self) -> "QSTSConfig":
+        if self.telemetry and (self.simulation_start is None or self.simulation_start.utcoffset() is None):
+            raise ValueError("telemetry requiere simulation_start con zona horaria")
         if self.profile_source == "values" and self.load_multipliers is None:
             raise ValueError("load_multipliers es obligatorio para profile_source='values'")
         if self.profile_source == "values" and not self.load_multipliers:
@@ -228,6 +238,20 @@ class QSTSConfig(BaseModel):
             if any(multiplier <= 0 for multiplier in self.load_multipliers):
                 raise ValueError("load_multipliers debe contener valores positivos")
         return self
+
+
+class AssetTelemetry(BaseModel):
+    asset_id: str
+    bus_from: str
+    bus_to: str
+    currents_a: list[float]
+    rating_a: float | None
+    utilization: float | None
+    power_kw: float
+    power_kvar: float
+    losses_kw: float
+    losses_kvar: float
+    source: Literal["OpenDSS"] = "OpenDSS"
 
 
 class QSTSStepResult(BaseModel):
@@ -246,6 +270,12 @@ class QSTSStepResult(BaseModel):
     solution_iterations: int | None = Field(default=None, ge=0)
     # RSS is for the Python process containing the active OpenDSS context.
     rss_mb: float | None = Field(default=None, ge=0.0)
+    interval_start_utc: datetime | None = None
+    interval_end_utc: datetime | None = None
+    interval_start_local: datetime | None = None
+    duration_hours: float | None = None
+    measured_at_utc: datetime | None = None
+    assets: list[AssetTelemetry] | None = None
 
 
 class QSTSResult(BaseModel):
