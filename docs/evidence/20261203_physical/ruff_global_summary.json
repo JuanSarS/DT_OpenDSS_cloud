@@ -1,0 +1,495 @@
+{
+  "current_global_diagnostics": 122,
+  "baseline_diagnostics_in_same_files": 122,
+  "new_diagnostic_signatures": 0,
+  "remaining": [
+    {
+      "file": "data\\networks\\ieee8500\\AddBusXY.py",
+      "code": "SIM115"
+    },
+    {
+      "file": "data\\networks\\ieee8500\\AddBusXY.py",
+      "code": "SIM115"
+    },
+    {
+      "file": "data\\networks\\ieee8500\\AddBusXY.py",
+      "code": "UP032"
+    },
+    {
+      "file": "data\\networks\\ieee8500\\AddBusXY.py",
+      "code": "UP032"
+    },
+    {
+      "file": "load\\locustfile.py",
+      "code": "BLE001"
+    },
+    {
+      "file": "packages\\common\\custom_model_paths.py",
+      "code": "I001"
+    },
+    {
+      "file": "packages\\contracts\\__init__.py",
+      "code": "RUF022"
+    },
+    {
+      "file": "packages\\contracts\\auth.py",
+      "code": "I001"
+    },
+    {
+      "file": "packages\\contracts\\errors.py",
+      "code": "I001"
+    },
+    {
+      "file": "packages\\contracts\\errors.py",
+      "code": "UP017"
+    },
+    {
+      "file": "packages\\contracts\\execution.py",
+      "code": "I001"
+    },
+    {
+      "file": "packages\\contracts\\execution.py",
+      "code": "UP035"
+    },
+    {
+      "file": "packages\\contracts\\jobs.py",
+      "code": "UP017"
+    },
+    {
+      "file": "packages\\contracts\\jobs.py",
+      "code": "UP037"
+    },
+    {
+      "file": "packages\\contracts\\ports.py",
+      "code": "UP035"
+    },
+    {
+      "file": "packages\\contracts\\ports.py",
+      "code": "I001"
+    },
+    {
+      "file": "packages\\contracts\\progress.py",
+      "code": "UP017"
+    },
+    {
+      "file": "packages\\contracts\\results.py",
+      "code": "UP017"
+    },
+    {
+      "file": "packages\\contracts\\results.py",
+      "code": "UP037"
+    },
+    {
+      "file": "packages\\contracts\\worker_api.py",
+      "code": "UP037"
+    },
+    {
+      "file": "packages\\simulation_core\\custom_dss.py",
+      "code": "I001"
+    },
+    {
+      "file": "packages\\simulation_core\\custom_dss.py",
+      "code": "SIM905"
+    },
+    {
+      "file": "packages\\simulation_core\\qsts_profiles.py",
+      "code": "I001"
+    },
+    {
+      "file": "packages\\simulation_core\\topology_catalog.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\bootstrap_ieee13.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\bootstrap_ieee_models.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\build_evidence_index.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\build_evidence_index.py",
+      "code": "UP017"
+    },
+    {
+      "file": "scripts\\contracts_smoke.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\executor_isolation_smoke.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\executor_isolation_smoke.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\executor_recycle_smoke.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\executor_smoke.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\ieee8500_smoke.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\ieee8500_smoke.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\ieee8500_smoke.py",
+      "code": "F841"
+    },
+    {
+      "file": "scripts\\ieee8500_smoke.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\init_local_secrets.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\latency_test.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\latency_test.py",
+      "code": "SIM102"
+    },
+    {
+      "file": "scripts\\latency_test.py",
+      "code": "S110"
+    },
+    {
+      "file": "scripts\\latency_test.py",
+      "code": "BLE001"
+    },
+    {
+      "file": "scripts\\latency_test.py",
+      "code": "S110"
+    },
+    {
+      "file": "scripts\\latency_test.py",
+      "code": "BLE001"
+    },
+    {
+      "file": "scripts\\latency_test.py",
+      "code": "BLE001"
+    },
+    {
+      "file": "scripts\\latency_test.py",
+      "code": "UP017"
+    },
+    {
+      "file": "scripts\\performance_campaign.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\performance_campaign.py",
+      "code": "UP017"
+    },
+    {
+      "file": "scripts\\performance_campaign.py",
+      "code": "BLE001"
+    },
+    {
+      "file": "scripts\\qsts_smoke.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\qsts_smoke.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\qsts_smoke.py",
+      "code": "UP017"
+    },
+    {
+      "file": "scripts\\qsts_ws_smoke.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\remote_executor_smoke.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\smoke_test.py",
+      "code": "I001"
+    },
+    {
+      "file": "scripts\\worker_http_smoke.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\api\\routes\\metrics.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\api\\routes\\models.py",
+      "code": "B008"
+    },
+    {
+      "file": "services\\api_manager\\api\\routes\\simulations.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\auth\\dependencies.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\auth\\jwt.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\auth\\jwt.py",
+      "code": "UP017"
+    },
+    {
+      "file": "services\\api_manager\\auth\\passwords.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\auth\\routes.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\auth\\routes.py",
+      "code": "B008"
+    },
+    {
+      "file": "services\\api_manager\\execution\\__init__.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\execution\\__init__.py",
+      "code": "RUF022"
+    },
+    {
+      "file": "services\\api_manager\\execution\\factory.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\execution\\remote_executor.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\execution\\remote_executor.py",
+      "code": "SIM117"
+    },
+    {
+      "file": "services\\api_manager\\execution\\remote_executor.py",
+      "code": "BLE001"
+    },
+    {
+      "file": "services\\api_manager\\execution\\worker_pool.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\main.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\orchestration\\container.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\orchestration\\interactive_service.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\orchestration\\interactive_service.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\orchestration\\interactive_service.py",
+      "code": "UP017"
+    },
+    {
+      "file": "services\\api_manager\\orchestration\\interactive_service.py",
+      "code": "UP017"
+    },
+    {
+      "file": "services\\api_manager\\orchestration\\simulation_service.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\orchestration\\simulation_service.py",
+      "code": "UP017"
+    },
+    {
+      "file": "services\\api_manager\\orchestration\\simulation_service.py",
+      "code": "UP017"
+    },
+    {
+      "file": "services\\api_manager\\orchestration\\simulation_service.py",
+      "code": "UP017"
+    },
+    {
+      "file": "services\\api_manager\\security\\events.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\security\\events.py",
+      "code": "UP017"
+    },
+    {
+      "file": "services\\api_manager\\security\\proxy.py",
+      "code": "UP035"
+    },
+    {
+      "file": "services\\api_manager\\security\\rate_limit.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\api_manager\\security\\routes.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\simulation_worker\\main.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\simulation_worker\\main.py",
+      "code": "F401"
+    },
+    {
+      "file": "services\\simulation_worker\\main.py",
+      "code": "UP041"
+    },
+    {
+      "file": "services\\simulation_worker\\main.py",
+      "code": "BLE001"
+    },
+    {
+      "file": "services\\simulation_worker\\security.py",
+      "code": "I001"
+    },
+    {
+      "file": "services\\simulation_worker\\topology_resolver.py",
+      "code": "I001"
+    },
+    {
+      "file": "tests\\conftest.py",
+      "code": "I001"
+    },
+    {
+      "file": "tests\\security\\test_auth.py",
+      "code": "I001"
+    },
+    {
+      "file": "tests\\test_collaboration_access.py",
+      "code": "SIM117"
+    },
+    {
+      "file": "tests\\test_custom_models.py",
+      "code": "I001"
+    },
+    {
+      "file": "tests\\test_qsts_engine.py",
+      "code": "I001"
+    },
+    {
+      "file": "tests\\test_reliability_native.py",
+      "code": "I001"
+    },
+    {
+      "file": "tests\\test_thermal_history.py",
+      "code": "C408"
+    },
+    {
+      "file": "tests\\test_thermal_history.py",
+      "code": "C408"
+    },
+    {
+      "file": "tests\\test_thermal_history.py",
+      "code": "C408"
+    },
+    {
+      "file": "tests\\test_thermal_history.py",
+      "code": "C408"
+    },
+    {
+      "file": "tests\\test_thermal_history.py",
+      "code": "C408"
+    },
+    {
+      "file": "tests\\test_thermal_history.py",
+      "code": "C408"
+    },
+    {
+      "file": "tests\\test_ws_basic.py",
+      "code": "I001"
+    },
+    {
+      "file": "tests\\unit\\execution\\test_executor_interface.py",
+      "code": "I001"
+    },
+    {
+      "file": "tests\\unit\\execution\\test_worker_discovery.py",
+      "code": "I001"
+    },
+    {
+      "file": "tools\\evidence\\cloud_mvp_evidence.py",
+      "code": "F401"
+    },
+    {
+      "file": "tools\\evidence\\common.py",
+      "code": "UP035"
+    },
+    {
+      "file": "tools\\evidence\\common.py",
+      "code": "UP017"
+    },
+    {
+      "file": "tools\\evidence\\deliverable1_multicontext.py",
+      "code": "F401"
+    },
+    {
+      "file": "tools\\evidence\\resilience_client.py",
+      "code": "I001"
+    },
+    {
+      "file": "tools\\evidence\\resilience_client.py",
+      "code": "RUF007"
+    },
+    {
+      "file": "tools\\evidence\\security_cloud_evidence.py",
+      "code": "F401"
+    },
+    {
+      "file": "tools\\evidence\\security_cloud_evidence.py",
+      "code": "PERF101"
+    },
+    {
+      "file": "tools\\evidence\\security_cloud_evidence.py",
+      "code": "S110"
+    },
+    {
+      "file": "tools\\evidence\\security_cloud_evidence.py",
+      "code": "BLE001"
+    },
+    {
+      "file": "tools\\evidence\\security_cloud_evidence.py",
+      "code": "S110"
+    },
+    {
+      "file": "tools\\evidence\\security_cloud_evidence.py",
+      "code": "BLE001"
+    },
+    {
+      "file": "tools\\security_lab\\token_tamper_demo.py",
+      "code": "F401"
+    },
+    {
+      "file": "tools\\security_lab\\token_tamper_demo.py",
+      "code": "RUF059"
+    }
+  ]
+}

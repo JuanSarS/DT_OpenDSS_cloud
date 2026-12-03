@@ -73,7 +73,7 @@ def test_disjoint_meter_zones_are_weighted_by_customers():
     engine = OpenDSSContextEngine(MODEL)
     try:
         engine._ctx([
-            "New Line.branch bus1=source bus2=other phases=3 length=1 r1=.1 x1=.1 faultrate=.4 pctperm=100 repair=3 normamps=100",
+            "New Line.branch bus1=source bus2=other phases=3 length=1 r1=.1 x1=.1 faultrate=.4 pctperm=100 repair=3 normamps=100 units=mi",
             "New Load.other bus1=other phases=3 kv=12.47 kw=10 numcust=30",
             "New Fuse.other monitoredobj=Line.branch switchedobj=Line.branch",
             "New EnergyMeter.other element=Line.branch terminal=1", "Solve",

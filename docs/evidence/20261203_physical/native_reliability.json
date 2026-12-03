@@ -1,0 +1,43 @@
+{
+  "status": "ZONE_ONLY",
+  "source": "DSS compiled explicit properties (AltDSS Obj_ToJSON)",
+  "horizon": "annual",
+  "assume_restoration": false,
+  "zone": {
+    "meter": "meter",
+    "customers": 10,
+    "saidi_hours_per_customer_year": 1.2,
+    "saifi_interruptions_per_customer_year": 0.30000000000000004
+  },
+  "zones": [
+    {
+      "meter": "meter",
+      "customers": 10,
+      "saidi_hours_per_customer_year": 1.2,
+      "saifi_interruptions_per_customer_year": 0.30000000000000004
+    }
+  ],
+  "reason": null,
+  "missing": [],
+  "parameters": [
+    {
+      "element": "Line.head",
+      "fault_rate": 0.1,
+      "repair_hours": 2.0,
+      "permanent_percent": 100.0,
+      "fault_rate_unit": "failures/mi/year"
+    },
+    {
+      "element": "Transformer.service",
+      "fault_rate": 0.2,
+      "repair_hours": 5.0,
+      "permanent_percent": 100.0,
+      "fault_rate_unit": "failures/equipment/year"
+    }
+  ],
+  "provenance": "compiled_explicit",
+  "model_fingerprint": "9aa64a58f47819aff5b826562f04df4fb536e1cd2eb77a4fecce0c8e141ac78b",
+  "fingerprint_scope": "compiled explicit definitions; excludes external profile file contents",
+  "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033747; License Status: Open \nAltDSS-Python version: 0.2.4",
+  "transformer_thermal_ageing": "NOT_EVALUATED"
+}

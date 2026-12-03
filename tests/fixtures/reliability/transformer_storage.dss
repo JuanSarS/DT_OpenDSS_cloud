@@ -1,7 +1,7 @@
 ! EXPERIMENTAL SYNTHETIC: no manuscript calibration or real feeder data.
 Clear
 New Circuit.experimental bus1=source basekv=12.47 pu=1 phases=3
-New Line.head bus1=source bus2=primary phases=3 length=1 r1=.1 x1=.1 faultrate=.1 pctperm=100 repair=2 normamps=100
+New Line.head bus1=source bus2=primary phases=3 length=1 r1=.1 x1=.1 faultrate=.1 pctperm=100 repair=2 normamps=100 units=mi
 New Transformer.service phases=3 windings=2 buses=[primary load] conns=[wye wye] kvs=[12.47 .48] kvas=[500 500] xhl=2 %rs=[.2 .2] faultrate=.2 pctperm=100 repair=5
 New Fuse.protection monitoredobj=Line.head switchedobj=Line.head ratedcurrent=500
 New Load.customer bus1=load phases=3 kv=.48 kw=100 pf=.95 numcust=10

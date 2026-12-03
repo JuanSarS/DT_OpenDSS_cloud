@@ -22,6 +22,9 @@ def model_reliability_inputs(ctx):
             if not obj.Enabled:
                 continue
             explicit = {k.casefold() for k in json.loads(obj.to_json())}
+            if obj.FullName().casefold().startswith("line.") and obj.Units.name == "none":
+                missing.append({"element": obj.FullName(), "field": "Units", "expected_unit": "line length unit",
+                                "source_file": None, "reason": "FaultRate requires an identified length unit"})
             for field, expected in (("FaultRate", unit), ("Repair", "h"), ("pctPerm", "%")):
                 if field.casefold() not in explicit:
                     missing.append({"element": obj.FullName(), "field": field, "expected_unit": expected,
@@ -106,7 +109,10 @@ def evaluate_reliability(ctx, data: ReliabilityInputs | None = None, *, model_in
             saifi_interruptions_per_customer_year=sum(z.customers * z.saifi_interruptions_per_customer_year for z in zones) / customers)
         return ReliabilityResult(status="ZONE_ONLY", source=data.source,
                                  assume_restoration=data.assume_restoration, zone=zone,
-                                 parameters=[item.model_dump() for item in data.assets],
+                                 parameters=[{**item.model_dump(), "fault_rate_unit":
+                                     f"failures/{lines[item.element.casefold()].Units.name}/year"
+                                     if item.element.casefold().startswith("line.") else "failures/equipment/year"}
+                                     for item in data.assets],
                                  zones=zones,
                                  provenance="compiled_explicit" if from_model else "caller_supplied_override")
     finally:
