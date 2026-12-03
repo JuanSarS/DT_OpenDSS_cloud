@@ -38,6 +38,9 @@ class ReliabilityResult(BaseModel):
     missing: list[dict] = Field(default_factory=list)
     parameters: list[dict] = Field(default_factory=list)
     provenance: str | None = None
+    model_fingerprint: str | None = None
+    fingerprint_scope: str | None = None
+    engine_version: str | None = None
     transformer_thermal_ageing: Literal["NOT_EVALUATED"] = "NOT_EVALUATED"
 
 

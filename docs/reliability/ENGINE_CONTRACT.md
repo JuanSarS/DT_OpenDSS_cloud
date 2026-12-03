@@ -2,6 +2,14 @@
 
 ## Revisión 2026-12-03 (aditiva)
 
+Las respuestas de confiabilidad y el resumen de modelo incluyen `engine_version`
+y `model_fingerprint` SHA-256 de las definiciones explícitas compiladas. Su alcance
+se declara en `fingerprint_scope`: no incluye el contenido de perfiles externos.
+Telemetría señala `rating_provenance`; un rating por defecto o heredado cuya
+procedencia no acredita AltDSS queda sin utilización certificada (`null`).
+Cada rama con rating acreditado incorpora `overload`, `overload_intensity_pu` y
+`overload_hours` acumuladas dentro de la ejecución. No se extrapolan a un año.
+
 `POST .../reliability/evaluate` permite omitir `inputs`: `{"run_id":"<uuid>"}`.
 El worker lee tasas de líneas y transformadores, reparación, permanencia y clientes
 del modelo compilado. Guarda la validación al cargar, antes de cualquier override.

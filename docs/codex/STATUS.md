@@ -2,6 +2,11 @@
 
 ## 2026-12-03 · Física Storage y confiabilidad con transformadores
 
+Verificación final: 106 passed, 1 warning. Ruff en todos los archivos modificados
+pasa; Ruff global conserva 122 hallazgos idénticos al commit inicial, sin firmas
+nuevas. Evidencia nueva en `docs/evidence/20261203_physical`; matriz y comandos
+en `docs/reliability/VALIDACION_20261203.md`. No se altera la evidencia D1/D2/D3.
+
 Rama `codex/motor-opendss-confiabilidad`; inicio `a42646b` limpio. Se preservaron
 evidencias históricas. La solicitud actual autoriza implementación y commits locales.
 Contrato actualizado en `docs/reliability/ENGINE_CONTRACT.md`. Nuevos tests nativos

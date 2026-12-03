@@ -1,14 +1,16 @@
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import statistics
 import threading
 import time
+from collections.abc import Callable
 from contextlib import suppress
-from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Callable
 
 import psutil
 from altdss import altdss
@@ -72,6 +74,7 @@ class QSTSSequence:
     process: psutil.Process
     completed: int = 0
     rss_mb: float = 0.0
+    overload_hours: dict[str, float] = field(default_factory=dict)
 
 
 class OpenDSSContextEngine:
@@ -110,6 +113,11 @@ class OpenDSSContextEngine:
         self._storage_requests = {}
         from packages.simulation_core.reliability import model_reliability_inputs
         self._model_reliability_inputs = model_reliability_inputs(self._ctx)
+        definitions = [obj.to_json() for group in (self._ctx.Line, self._ctx.Transformer, self._ctx.Load,
+            self._ctx.Storage, self._ctx.PVSystem, self._ctx.EnergyMeter, self._ctx.Fuse,
+            self._ctx.Recloser, self._ctx.Relay, self._ctx.StorageController, self._ctx.InvControl) for obj in group]
+        self.model_fingerprint = hashlib.sha256(json.dumps(sorted(definitions)).encode()).hexdigest()
+        self.engine_version = str(self._ctx.Version())
 
     @property
     def identity(self) -> int:
@@ -159,6 +167,7 @@ class OpenDSSContextEngine:
             num_buses=len(list(circuit.AllBusNames)),
             num_nodes=len(node_names),
             node_names=node_names,
+            model_fingerprint=self.model_fingerprint, engine_version=self.engine_version,
             model_validation={"status": "MISSING_MODEL_DATA" if self._model_reliability_inputs[1] else "READY",
                 "scope": "explicit_reliability_properties", "missing": self._model_reliability_inputs[1],
                 "zone_validation": "NOT_EVALUATED", "transformer_thermal_ageing": "NOT_EVALUATED"},
@@ -173,11 +182,11 @@ class OpenDSSContextEngine:
             circuit.SetActiveBus(bus.split(".")[0])
             base = float(circuit.ActiveBus.kVBase) * 1000
             indices = slice(i * conductors, i * conductors + phases)
-            terminals.append(dict(terminal=i + 1, bus=bus,
-                currents_a=[float(abs(v)) for v in amps[indices]],
-                voltages_v=[float(abs(v)) for v in volts[indices]],
-                voltages_pu=[float(abs(v)) / base for v in volts[indices]] if base > 0 else None,
-                power_kw=float(sum(powers[indices]).real), power_kvar=float(sum(powers[indices]).imag)))
+            terminals.append({"terminal": i + 1, "bus": bus,
+                "currents_a": [float(abs(v)) for v in amps[indices]],
+                "voltages_v": [float(abs(v)) for v in volts[indices]],
+                "voltages_pu": [float(abs(v)) / base for v in volts[indices]] if base > 0 else None,
+                "power_kw": float(sum(powers[indices]).real), "power_kvar": float(sum(powers[indices]).imag)})
         return terminals
 
     def close(self) -> None:
@@ -259,20 +268,20 @@ class OpenDSSContextEngine:
                 continue
             capacity, after = float(s.kWhRated), float(s.kWhStored)
             reserve = capacity * float(s.pctReserve) / 100
-            storage_states.append(dict(asset_id=s.FullName(), requested_kw=self._storage_requests.get(s.FullName().casefold()),
-                applied_kw=float(s.kW), observed_kw=-float(sum(s.Powers()[:s.NumPhases()]).real),
-                soc_before_kwh=storage_before[s.FullName()], soc_after_kwh=after,
-                soc_before_percent=100 * storage_before[s.FullName()] / capacity,
-                soc_after_percent=100 * after / capacity, capacity_kwh=capacity, reserve_kwh=reserve,
-                rated_kw=float(s.kWRated), inverter_kva=float(s.kVA),
-                charge_efficiency_percent=float(s.pctEffCharge), discharge_efficiency_percent=float(s.pctEffDischarge),
-                idle_losses_percent=float(s.pctIdlingkW), state=s.State_str,
-                duration_hours=sequence.config.step_minutes / 60,
-                active_constraints=(["RESERVE"] if after <= reserve + 1e-6 else []) +
-                                   (["CAPACITY"] if after >= capacity - 1e-6 else []), source="OpenDSS"))
-        extra = dict(storage=storage_states, pv=[dict(asset_id=p.FullName(),
-                     observed_kw=-float(sum(p.Powers()[:p.NumPhases()]).real), source="OpenDSS")
-                     for p in self._ctx.PVSystem if p.Enabled])
+            storage_states.append({"asset_id": s.FullName(), "requested_kw": self._storage_requests.get(s.FullName().casefold()),
+                "applied_kw": float(s.kW), "observed_kw": -float(sum(s.Powers()[:s.NumPhases()]).real),
+                "soc_before_kwh": storage_before[s.FullName()], "soc_after_kwh": after,
+                "soc_before_percent": 100 * storage_before[s.FullName()] / capacity,
+                "soc_after_percent": 100 * after / capacity, "capacity_kwh": capacity, "reserve_kwh": reserve,
+                "rated_kw": float(s.kWRated), "inverter_kva": float(s.kVA),
+                "charge_efficiency_percent": float(s.pctEffCharge), "discharge_efficiency_percent": float(s.pctEffDischarge),
+                "idle_losses_percent": float(s.pctIdlingkW), "state": s.State_str,
+                "duration_hours": sequence.config.step_minutes / 60,
+                "active_constraints": (["RESERVE"] if after <= reserve + 1e-6 else []) +
+                                   (["CAPACITY"] if after >= capacity - 1e-6 else []), "source": "OpenDSS"})
+        extra = {"storage": storage_states, "pv": [{"asset_id": p.FullName(),
+                     "observed_kw": -float(sum(p.Powers()[:p.NumPhases()]).real), "source": "OpenDSS"}
+                     for p in self._ctx.PVSystem if p.Enabled]}
         if sequence.config.telemetry:
             start = sequence.config.simulation_start + timedelta(minutes=(sequence.completed - 1) * sequence.config.step_minutes)
             end = start + timedelta(minutes=sequence.config.step_minutes)
@@ -285,7 +294,11 @@ class OpenDSSContextEngine:
                 power_in = sum(line.Powers()[:phases])
                 losses = line.Losses()
                 rating = float(line.NormAmps)
+                explicit_rating = "normamps" in {k.casefold() for k in json.loads(line.to_json())}
+                if not explicit_rating:
+                    rating = 0
                 assets.append(AssetTelemetry(asset_id=line.FullName(), bus_from=line.Bus1,
+                    rating_provenance="compiled_explicit" if explicit_rating else "DEFAULT_OR_INHERITANCE_UNVERIFIED",
                     terminals=self._terminals(line, [line.Bus1, line.Bus2]),
                     bus_to=line.Bus2, currents_a=currents, rating_a=rating if rating > 0 else None,
                     utilization=max(currents) / rating if rating > 0 and currents else None,
@@ -295,27 +308,36 @@ class OpenDSSContextEngine:
                 if not transformer.Enabled:
                     continue
                 phases, conductors = transformer.NumPhases(), transformer.NumConductors()
+                explicit_rating = "kva" in {k.casefold() for k in json.loads(transformer.to_json())}
                 powers, amps = transformer.Powers(), transformer.Currents()
                 windings = []
                 for i, (bus, kv, kva, conn) in enumerate(zip(transformer.Buses, transformer.kVs,
                                                             transformer.kVAs, transformer.Conns_str, strict=True)):
                     indices = slice(i * conductors, i * conductors + phases)
                     apparent = sum(abs(p) for p in powers[indices])
-                    windings.append(dict(winding=i + 1, bus=bus, connection=conn, rated_kv=float(kv),
-                        rating_kva=float(kva), observed_kva=float(apparent),
-                        currents_a=[float(abs(a)) for a in amps[indices]],
-                        utilization=float(apparent / kva) if kva > 0 else None))
+                    windings.append({"winding": i + 1, "bus": bus, "connection": conn, "rated_kv": float(kv),
+                        "rating_kva": float(kva), "observed_kva": float(apparent),
+                        "currents_a": [float(abs(a)) for a in amps[indices]],
+                        "utilization": float(apparent / kva) if kva > 0 and explicit_rating else None})
                 power_in, losses = sum(powers[:phases]), transformer.Losses()
                 assets.append(AssetTelemetry(asset_id=transformer.FullName(), asset_type="Transformer",
+                    rating_provenance="compiled_explicit" if explicit_rating else "DEFAULT_OR_INHERITANCE_UNVERIFIED",
                     terminals=self._terminals(transformer, transformer.Buses),
                     windings=windings, bus_from=transformer.Buses[0], bus_to=transformer.Buses[1],
                     currents_a=windings[0]["currents_a"], rating_a=None,
                     utilization=max(w["utilization"] for w in windings) if all(w["utilization"] is not None for w in windings) else None,
                     power_kw=float(power_in.real), power_kvar=float(power_in.imag),
                     losses_kw=float(losses.real) / 1000, losses_kvar=float(losses.imag) / 1000))
-            extra.update(interval_start_utc=start.astimezone(timezone.utc), interval_end_utc=end.astimezone(timezone.utc),
+            for asset in assets:
+                if asset.utilization is not None:
+                    asset.overload = asset.utilization > 1
+                    asset.overload_intensity_pu = max(0, asset.utilization - 1)
+                    sequence.overload_hours[asset.asset_id] = sequence.overload_hours.get(asset.asset_id, 0) + (
+                        sequence.config.step_minutes / 60 if asset.overload else 0)
+                    asset.overload_hours = sequence.overload_hours[asset.asset_id]
+            extra.update(interval_start_utc=start.astimezone(UTC), interval_end_utc=end.astimezone(UTC),
                          interval_start_local=start, duration_hours=sequence.config.step_minutes / 60,
-                         measured_at_utc=datetime.now(timezone.utc), assets=assets)
+                         measured_at_utc=datetime.now(UTC), assets=assets)
         return QSTSStepResult(
             step=sequence.completed,
             simulated_minutes=simulated_minutes,

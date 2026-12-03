@@ -40,6 +40,8 @@ class ModelSummary(BaseModel):
     num_nodes: int
     node_names: list[str]
     model_validation: dict | None = None
+    model_fingerprint: str | None = None
+    engine_version: str | None = None
 
 
 class SimulationSummary(BaseModel):
@@ -245,6 +247,10 @@ class AssetTelemetry(BaseModel):
     asset_type: str = "Line"
     windings: list[dict] | None = None
     terminals: list[dict] = Field(default_factory=list)
+    rating_provenance: str = "UNVERIFIED"
+    overload: bool | None = None
+    overload_hours: float | None = None
+    overload_intensity_pu: float | None = None
     asset_id: str
     bus_from: str
     bus_to: str

@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import threading
 import time
+from contextlib import suppress
 from dataclasses import dataclass, field
 from pathlib import Path
 from uuid import UUID
@@ -131,12 +132,10 @@ class LocalSimulationExecutor:
                 raise CustomModelError("El master no inicializa un circuito con buses.")
         except Exception as exc:
             if engine is not None:
-                try:
+                with suppress(Exception):
                     await asyncio.to_thread(
                         engine.close
                     )
-                except Exception:
-                    pass
             if isinstance(exc, CustomModelError):
                 raise
             if workspace is not None:
@@ -517,8 +516,10 @@ class LocalSimulationExecutor:
             return WorkerInteractiveReply()
         engine = runtime.engine
         if isinstance(command, WorkerReliability):
-            return WorkerInteractiveReply(reliability=evaluate_reliability(
-                engine._ctx, command.inputs, model_inputs=engine._model_reliability_inputs))
+            evaluated = evaluate_reliability(engine._ctx, command.inputs, model_inputs=engine._model_reliability_inputs)
+            return WorkerInteractiveReply(reliability=evaluated.model_copy(update={
+                "model_fingerprint": engine.model_fingerprint, "engine_version": engine.engine_version,
+                "fingerprint_scope": "compiled explicit definitions; excludes external profile file contents"}))
         if isinstance(command, WorkerSwitches):
             return WorkerInteractiveReply(switches=[engine.switch_state(name) for name in run.catalog.values()])
         if isinstance(command, WorkerStop):

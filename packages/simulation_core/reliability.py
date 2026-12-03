@@ -24,22 +24,22 @@ def model_reliability_inputs(ctx):
             explicit = {k.casefold() for k in json.loads(obj.to_json())}
             for field, expected in (("FaultRate", unit), ("Repair", "h"), ("pctPerm", "%")):
                 if field.casefold() not in explicit:
-                    missing.append(dict(element=obj.FullName(), field=field, expected_unit=expected,
-                                        source_file=None, reason="Not explicitly declared in compiled model"))
-            assets.append(dict(element=obj.FullName(), fault_rate=float(obj.FaultRate),
-                               repair_hours=float(obj.Repair), permanent_percent=float(obj.pctPerm)))
+                    missing.append({"element": obj.FullName(), "field": field, "expected_unit": expected,
+                                        "source_file": None, "reason": "Not explicitly declared in compiled model"})
+            assets.append({"element": obj.FullName(), "fault_rate": float(obj.FaultRate),
+                               "repair_hours": float(obj.Repair), "permanent_percent": float(obj.pctPerm)})
     for load in ctx.Load:
         if load.Enabled and ("numcust" not in {k.casefold() for k in json.loads(load.to_json())}
                              or load.NumCust <= 0):
-            missing.append(dict(element=load.FullName(), field="NumCust", expected_unit="customers",
-                                source_file=None, reason="Positive explicit customer count required"))
+            missing.append({"element": load.FullName(), "field": "NumCust", "expected_unit": "customers",
+                                "source_file": None, "reason": "Positive explicit customer count required"})
     if not any(x.Enabled for x in ctx.Load):
-        missing.append(dict(element="Load", field="NumCust", expected_unit="customers",
-                            source_file=None, reason="No enabled customers"))
+        missing.append({"element": "Load", "field": "NumCust", "expected_unit": "customers",
+                            "source_file": None, "reason": "No enabled customers"})
     meters = [m for m in ctx.EnergyMeter if m.Enabled]
     if not meters:
-        missing.append(dict(element="EnergyMeter", field="zone", expected_unit="disjoint coverage",
-                            source_file=None, reason="At least one enabled EnergyMeter required"))
+        missing.append({"element": "EnergyMeter", "field": "zone", "expected_unit": "disjoint coverage",
+                            "source_file": None, "reason": "At least one enabled EnergyMeter required"})
     if missing:
         return None, missing
     return ReliabilityInputs(meter=meters[0].Name, assets=assets,

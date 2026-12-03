@@ -1,6 +1,6 @@
 import time
-from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from uuid import uuid4
 
 import httpx
@@ -175,7 +175,7 @@ def test_model_native_transformer_storage_api_and_missing_fields(lab):
     assert reply.status_code == 200, reply.text
     assert reply.json()["result"]["storage"][0]["soc_after_kwh"] < 50
     # Frozen model validation must survive temporary overrides and subsequent solves.
-    runtime.engine._model_reliability_inputs = (None, [dict(element="Transformer.service", field="Repair", expected_unit="h", source_file=None)])
+    runtime.engine._model_reliability_inputs = (None, [{"element": "Transformer.service", "field": "Repair", "expected_unit": "h", "source_file": None}])
     response = client.post(path + "/reliability/evaluate", headers=users["owner"], json={"run_id": run["run_id"]})
     assert response.status_code == 422
     assert response.json()["detail"]["status"] == "MISSING_MODEL_DATA"
