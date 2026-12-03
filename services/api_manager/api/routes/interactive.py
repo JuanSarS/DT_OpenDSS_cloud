@@ -34,6 +34,7 @@ from packages.contracts.interactive import (
     SwitchState,
 )
 from packages.contracts.reliability import ReliabilityResult, ThermalHistoryRequest
+from packages.contracts.research import ResearchQuery, StudySpec
 from packages.simulation_core.thermal_history import (
     AssetStressHistory,
     stress_from_qsts,
@@ -84,6 +85,60 @@ controls = APIRouter(
     prefix="/controls", tags=["Interruptores"], route_class=InteractiveRoute,
     responses={503: {"description": "No se pudo confirmar el estado eléctrico en el worker."}},
 )
+
+
+async def research_call(session_id, query, user):
+    service = simulation_service.interactive
+    session = service.read(session_id, user.username, user.role == "admin")
+    if query.operation in {"start", "cancel"}:
+        service._permission(session, user.username, user.role == "admin", owner=False)
+    reply = await simulation_service._executor.interactive(session_id, query)
+    if reply.research is None:
+        raise HTTPException(503, "Worker did not confirm research response")
+    return reply.research
+
+
+@router.get("/research/v1/model/preflight", tags=["Research v1"])
+async def research_preflight(session_id: str, user: CurrentUser):
+    return await research_call(session_id, ResearchQuery(operation="preflight"), user)
+
+
+@router.get("/research/v1/capabilities", tags=["Research v1"])
+async def research_capabilities(session_id: str, user: CurrentUser):
+    return await research_call(session_id, ResearchQuery(operation="capabilities"), user)
+
+
+@router.get("/research/v1/storage/state", tags=["Research v1"])
+async def research_storage(session_id: str, user: CurrentUser):
+    return await research_call(session_id, ResearchQuery(operation="storage_state"), user)
+
+
+@router.post("/research/v1/reliability/scenarios", tags=["Research v1"], status_code=202)
+async def research_start(session_id: str, spec: StudySpec, user: CurrentUser):
+    return await research_call(session_id, ResearchQuery(operation="start", study=spec), user)
+
+
+@router.get("/research/v1/scenario-status/{job_id}", tags=["Research v1"])
+async def research_status(session_id: str, job_id: UUID, user: CurrentUser):
+    return await research_call(session_id, ResearchQuery(operation="status", job_id=job_id), user)
+
+
+@router.post("/research/v1/scenario-status/{job_id}/cancel", tags=["Research v1"])
+async def research_cancel(session_id: str, job_id: UUID, user: CurrentUser):
+    return await research_call(session_id, ResearchQuery(operation="cancel", job_id=job_id), user)
+
+
+@router.get("/research/v1/stress/annual/{job_id}", tags=["Research v1"])
+async def research_stress(session_id: str, job_id: UUID, user: CurrentUser):
+    data = await research_status(session_id, job_id, user)
+    return {"status": data["status"], "result": data.get("result")}
+
+
+@router.get("/research/v1/asset-series/{job_id}", tags=["Research v1"])
+async def research_series(session_id: str, job_id: UUID, user: CurrentUser,
+                          asset_id: str | None = None, after_step: int = Query(0, ge=0), limit: int = Query(96, ge=1, le=1000)):
+    return await research_call(session_id, ResearchQuery(operation="asset_series", job_id=job_id,
+                               asset_id=asset_id, after_step=after_step, limit=limit), user)
 
 
 @router.post("/reliability/evaluate", response_model=ReliabilityResult, tags=["Confiabilidad"])

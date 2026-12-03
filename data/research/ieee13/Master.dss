@@ -1,0 +1,48 @@
+! PUBLIC_TEST_FEEDER_WITH_ASSUMPTIONS; not the manuscript feeder
+Redirect ../../networks/ieee13/IEEE13Nodeckt.dss
+Edit Transformer.Reg1 enabled=no
+Edit RegControl.Reg1 enabled=no
+Edit Transformer.Reg2 enabled=no
+Edit RegControl.Reg2 enabled=no
+Edit Transformer.Reg3 enabled=no
+Edit RegControl.Reg3 enabled=no
+New Transformer.research_reg phases=3 buses=[650 rg60] kvs=[4.16 4.16] kvas=[5000 5000] conns=[wye wye] xhl=.01 taps=[1 1.05]
+Edit Line.650632 normamps=450 faultrate=1.893939393939394e-05 repair=3 pctperm=100 units=ft
+Edit Line.632670 normamps=650 faultrate=1.893939393939394e-05 repair=3 pctperm=100 units=ft
+Edit Line.670671 normamps=650 faultrate=1.893939393939394e-05 repair=3 pctperm=100 units=ft
+Edit Line.671680 normamps=650 faultrate=1.893939393939394e-05 repair=3 pctperm=100 units=ft
+Edit Line.632633 normamps=650 faultrate=1.893939393939394e-05 repair=3 pctperm=100 units=ft
+Edit Line.632645 normamps=400 faultrate=1.893939393939394e-05 repair=3 pctperm=100 units=ft
+Edit Line.645646 normamps=400 faultrate=1.893939393939394e-05 repair=3 pctperm=100 units=ft
+Edit Line.692675 normamps=650 faultrate=1.893939393939394e-05 repair=3 pctperm=100 units=ft
+Edit Line.671684 normamps=400 faultrate=1.893939393939394e-05 repair=3 pctperm=100 units=ft
+Edit Line.684611 normamps=400 faultrate=1.893939393939394e-05 repair=3 pctperm=100 units=ft
+Edit Line.684652 normamps=400 faultrate=1.893939393939394e-05 repair=3 pctperm=100 units=ft
+Edit Line.671692 normamps=650 faultrate=1.893939393939394e-05 repair=3 pctperm=100 units=ft
+Edit Load.671 numcust=1
+Edit Load.634a numcust=1
+Edit Load.634b numcust=1
+Edit Load.634c numcust=1
+Edit Load.645 numcust=1
+Edit Load.646 numcust=1
+Edit Load.692 numcust=1
+Edit Load.675a numcust=1
+Edit Load.675b numcust=1
+Edit Load.675c numcust=1
+Edit Load.611 numcust=1
+Edit Load.652 numcust=1
+Edit Load.670a numcust=1
+Edit Load.670b numcust=1
+Edit Load.670c numcust=1
+Edit Transformer.Sub faultrate=.001 repair=5 pctperm=100
+Edit Transformer.XFM1 faultrate=.001 repair=5 pctperm=100
+Edit Transformer.research_reg faultrate=.001 repair=5 pctperm=100
+New Fuse.research_head monitoredobj=Transformer.Sub switchedobj=Transformer.Sub ratedcurrent=10000
+New EnergyMeter.research element=Transformer.Sub terminal=1
+New Storage.area_a bus1=675 phases=3 kv=4.16 kwrated=300 kva=300 kwhrated=2000 kwhstored=1200 %reserve=20 %effcharge=95 %effdischarge=95 %idlingkw=.5 dispmode=external
+New Storage.area_b bus1=634 phases=3 kv=.48 kwrated=100 kva=100 kwhrated=700 kwhstored=420 %reserve=20 %effcharge=95 %effdischarge=95 %idlingkw=.5 dispmode=external
+New Storage.central bus1=671 phases=3 kv=4.16 kwrated=500 kva=500 kwhrated=4000 kwhstored=2400 %reserve=20 %effcharge=95 %effdischarge=95 %idlingkw=.5 dispmode=external
+New PVSystem.research_pv bus1=675 phases=3 kv=4.16 kva=100 pmpp=80 irradiance=1
+Set voltagebases=[115 4.16 .48]
+CalcVoltageBases
+Solve

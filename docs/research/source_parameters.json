@@ -1,0 +1,1321 @@
+{
+  "manuscript_sha256": "478fc3fcd4d35ce66163d88469d3c3a9f64281759212345cc2352478cb87ccf3",
+  "title": "Integrating DERMS Operational Data into Distribution System Reliability Assessment",
+  "publication_status": "USER_PROVIDED_PUBLICATION_NOT_CONFIRMED",
+  "pages_verified_by_word_pdf": 5,
+  "tables": [
+    [
+      [
+        "OL intensity",
+        "Range (% above rating)",
+        "Additional fault rate",
+        "Impact"
+      ],
+      [
+        "Slight",
+        "10 to 30",
+        "0.001 x10-4 to 0.05 x10-4",
+        "The primary risk is cumulative insulation degradation and shortened lifespan."
+      ],
+      [
+        "Severe",
+        "30 to 50",
+        "0.1 x10-4 to 0.5 x10-4",
+        "Conductors can experience excessive sag."
+      ],
+      [
+        "Critical",
+        "> 50",
+        "1.0 x10-4 to 5.0 x10-4 or higher",
+        "These typically trigger protection system operations or component burnout."
+      ]
+    ],
+    [
+      [
+        "Case",
+        "SAIFI",
+        "SAIDI"
+      ],
+      [
+        "Baseline",
+        "0.2066",
+        "2.00474"
+      ],
+      [
+        "OL data added",
+        "0.2203",
+        "2.13758"
+      ],
+      [
+        "Residential BESS",
+        "0.21666",
+        "2.10159"
+      ],
+      [
+        "Utility BESS",
+        "0.21426",
+        "2.07832"
+      ]
+    ]
+  ],
+  "equations_omml": [
+    {
+      "type": "oMath",
+      "text": null,
+      "children": [
+        {
+          "type": "sSub",
+          "text": null,
+          "children": [
+            {
+              "type": "e",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "F",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "sub",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "AA",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "r",
+          "text": null,
+          "children": [
+            {
+              "type": "t",
+              "text": "=exp",
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "d",
+          "text": null,
+          "children": [
+            {
+              "type": "e",
+              "text": null,
+              "children": [
+                {
+                  "type": "f",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "num",
+                      "text": null,
+                      "children": [
+                        {
+                          "type": "r",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "t",
+                              "text": "15000",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "den",
+                      "text": null,
+                      "children": [
+                        {
+                          "type": "r",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "t",
+                              "text": "383.15",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "-",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "f",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "num",
+                      "text": null,
+                      "children": [
+                        {
+                          "type": "r",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "t",
+                              "text": "15000",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "den",
+                      "text": null,
+                      "children": [
+                        {
+                          "type": "sSub",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "e",
+                              "text": null,
+                              "children": [
+                                {
+                                  "type": "r",
+                                  "text": null,
+                                  "children": [
+                                    {
+                                      "type": "t",
+                                      "text": "T",
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "sub",
+                              "text": null,
+                              "children": [
+                                {
+                                  "type": "r",
+                                  "text": null,
+                                  "children": [
+                                    {
+                                      "type": "t",
+                                      "text": "HS",
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "r",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "t",
+                              "text": "+273.15",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "r",
+          "text": null,
+          "children": [
+            {
+              "type": "t",
+              "text": "             (1)",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "oMath",
+      "text": null,
+      "children": [
+        {
+          "type": "sSub",
+          "text": null,
+          "children": [
+            {
+              "type": "e",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "F",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "sub",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "EQ",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "r",
+          "text": null,
+          "children": [
+            {
+              "type": "t",
+              "text": "=",
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "f",
+          "text": null,
+          "children": [
+            {
+              "type": "num",
+              "text": null,
+              "children": [
+                {
+                  "type": "nary",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "sub",
+                      "text": null,
+                      "children": []
+                    },
+                    {
+                      "type": "sup",
+                      "text": null,
+                      "children": []
+                    },
+                    {
+                      "type": "e",
+                      "text": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "(",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "sSub",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "e",
+                      "text": null,
+                      "children": [
+                        {
+                          "type": "r",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "t",
+                              "text": "F",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sub",
+                      "text": null,
+                      "children": [
+                        {
+                          "type": "r",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "t",
+                              "text": "A",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "type": "sSub",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "e",
+                              "text": null,
+                              "children": [
+                                {
+                                  "type": "r",
+                                  "text": null,
+                                  "children": [
+                                    {
+                                      "type": "t",
+                                      "text": "A",
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "sub",
+                              "text": null,
+                              "children": [
+                                {
+                                  "type": "r",
+                                  "text": null,
+                                  "children": [
+                                    {
+                                      "type": "t",
+                                      "text": "i",
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "*",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "sSub",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "e",
+                      "text": null,
+                      "children": [
+                        {
+                          "type": "r",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "t",
+                              "text": "t",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sub",
+                      "text": null,
+                      "children": [
+                        {
+                          "type": "r",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "t",
+                              "text": "i",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": ")",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "den",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "8760",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "r",
+          "text": null,
+          "children": [
+            {
+              "type": "t",
+              "text": "                                (2)",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "oMath",
+      "text": null,
+      "children": [
+        {
+          "type": "sSub",
+          "text": null,
+          "children": [
+            {
+              "type": "e",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "T\u03bb",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "sub",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "new",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "d",
+          "text": null,
+          "children": [
+            {
+              "type": "e",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "t",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "r",
+          "text": null,
+          "children": [
+            {
+              "type": "t",
+              "text": "=",
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "sSub",
+          "text": null,
+          "children": [
+            {
+              "type": "e",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "T\u03bb",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "sub",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "old",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "d",
+          "text": null,
+          "children": [
+            {
+              "type": "e",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "t",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "d",
+          "text": null,
+          "children": [
+            {
+              "type": "e",
+              "text": null,
+              "children": [
+                {
+                  "type": "f",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "num",
+                      "text": null,
+                      "children": [
+                        {
+                          "type": "sSub",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "e",
+                              "text": null,
+                              "children": [
+                                {
+                                  "type": "r",
+                                  "text": null,
+                                  "children": [
+                                    {
+                                      "type": "t",
+                                      "text": "F",
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "sub",
+                              "text": null,
+                              "children": [
+                                {
+                                  "type": "r",
+                                  "text": null,
+                                  "children": [
+                                    {
+                                      "type": "t",
+                                      "text": "E",
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "sSub",
+                                  "text": null,
+                                  "children": [
+                                    {
+                                      "type": "e",
+                                      "text": null,
+                                      "children": [
+                                        {
+                                          "type": "r",
+                                          "text": null,
+                                          "children": [
+                                            {
+                                              "type": "t",
+                                              "text": "Q",
+                                              "children": []
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "sub",
+                                      "text": null,
+                                      "children": [
+                                        {
+                                          "type": "r",
+                                          "text": null,
+                                          "children": [
+                                            {
+                                              "type": "t",
+                                              "text": "new",
+                                              "children": []
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "den",
+                      "text": null,
+                      "children": [
+                        {
+                          "type": "sSub",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "e",
+                              "text": null,
+                              "children": [
+                                {
+                                  "type": "r",
+                                  "text": null,
+                                  "children": [
+                                    {
+                                      "type": "t",
+                                      "text": "F",
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "sub",
+                              "text": null,
+                              "children": [
+                                {
+                                  "type": "r",
+                                  "text": null,
+                                  "children": [
+                                    {
+                                      "type": "t",
+                                      "text": "E",
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "sSub",
+                                  "text": null,
+                                  "children": [
+                                    {
+                                      "type": "e",
+                                      "text": null,
+                                      "children": [
+                                        {
+                                          "type": "r",
+                                          "text": null,
+                                          "children": [
+                                            {
+                                              "type": "t",
+                                              "text": "Q",
+                                              "children": []
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "sub",
+                                      "text": null,
+                                      "children": [
+                                        {
+                                          "type": "r",
+                                          "text": null,
+                                          "children": [
+                                            {
+                                              "type": "t",
+                                              "text": "old",
+                                              "children": []
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "r",
+          "text": null,
+          "children": [
+            {
+              "type": "t",
+              "text": "                    (3)",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "oMath",
+      "text": null,
+      "children": [
+        {
+          "type": "sSub",
+          "text": null,
+          "children": [
+            {
+              "type": "e",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "l\u03bb",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "sub",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "new",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "d",
+          "text": null,
+          "children": [
+            {
+              "type": "e",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "t",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "r",
+          "text": null,
+          "children": [
+            {
+              "type": "t",
+              "text": "=",
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "sSub",
+          "text": null,
+          "children": [
+            {
+              "type": "e",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "\u03bb",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "sub",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "0",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "d",
+          "text": null,
+          "children": [
+            {
+              "type": "e",
+              "text": null,
+              "children": [
+                {
+                  "type": "r",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "t",
+                      "text": "t",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "r",
+          "text": null,
+          "children": [
+            {
+              "type": "t",
+              "text": "+",
+              "children": []
+            }
+          ]
+        },
+        {
+          "type": "d",
+          "text": null,
+          "children": [
+            {
+              "type": "e",
+              "text": null,
+              "children": [
+                {
+                  "type": "sSub",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "e",
+                      "text": null,
+                      "children": [
+                        {
+                          "type": "r",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "t",
+                              "text": "\u0394\u03bb",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "sub",
+                      "text": null,
+                      "children": [
+                        {
+                          "type": "r",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "t",
+                              "text": "overload",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "f",
+                  "text": null,
+                  "children": [
+                    {
+                      "type": "num",
+                      "text": null,
+                      "children": [
+                        {
+                          "type": "sSub",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "e",
+                              "text": null,
+                              "children": [
+                                {
+                                  "type": "r",
+                                  "text": null,
+                                  "children": [
+                                    {
+                                      "type": "t",
+                                      "text": "h",
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "sub",
+                              "text": null,
+                              "children": [
+                                {
+                                  "type": "r",
+                                  "text": null,
+                                  "children": [
+                                    {
+                                      "type": "t",
+                                      "text": "oveload",
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "den",
+                      "text": null,
+                      "children": [
+                        {
+                          "type": "r",
+                          "text": null,
+                          "children": [
+                            {
+                              "type": "t",
+                              "text": "8760",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "r",
+          "text": null,
+          "children": [
+            {
+              "type": "t",
+              "text": "        (4)",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "locators": {
+    "table_I": 2,
+    "equation_1": 2,
+    "equation_2": 2,
+    "equation_3": 3,
+    "equation_4": 3,
+    "figure_1": 2,
+    "figure_2": 3,
+    "figure_3": 3,
+    "figure_4": 3,
+    "figure_5": 3,
+    "figure_6": 4,
+    "table_II": 4,
+    "references": 5
+  },
+  "parameters": [
+    {
+      "name": "customers",
+      "value": 1396,
+      "unit": "customers",
+      "page": 3,
+      "source": "III Analysis application"
+    },
+    {
+      "name": "peak",
+      "value": 9.9,
+      "unit": "MW",
+      "page": 3,
+      "source": "III and Fig.3"
+    },
+    {
+      "name": "fuses",
+      "value": 60,
+      "unit": "devices",
+      "page": 3,
+      "source": "III"
+    },
+    {
+      "name": "reclosers",
+      "value": 1,
+      "unit": "devices",
+      "page": 3,
+      "source": "III"
+    },
+    {
+      "name": "overloaded_lines",
+      "value": 24,
+      "unit": "assets",
+      "page": 3,
+      "source": "III Fig.4"
+    },
+    {
+      "name": "max_loading",
+      "value": 158.98,
+      "unit": "% rating",
+      "page": 3,
+      "source": "III"
+    },
+    {
+      "name": "overhead_rate",
+      "value": 0.1,
+      "unit": "failures/mile/year",
+      "page": 3,
+      "source": "III"
+    },
+    {
+      "name": "underground_rate",
+      "value": 0.03333333333333333,
+      "unit": "failures/mile/year",
+      "page": 3,
+      "source": "III"
+    },
+    {
+      "name": "transformer_rate",
+      "value": 0.001,
+      "unit": "failures/equipment/year",
+      "page": 3,
+      "source": "III"
+    },
+    {
+      "name": "residential_count",
+      "value": 608,
+      "unit": "devices",
+      "page": 4,
+      "source": "III.A"
+    },
+    {
+      "name": "residential_capacity",
+      "value": 13,
+      "unit": "kWh/device",
+      "page": 4,
+      "source": "III.A"
+    },
+    {
+      "name": "reserve",
+      "value": 20,
+      "unit": "%",
+      "page": 4,
+      "source": "III.A"
+    },
+    {
+      "name": "discharge_threshold",
+      "value": 6.6,
+      "unit": "MW",
+      "page": 4,
+      "source": "III.A"
+    },
+    {
+      "name": "charge_threshold",
+      "value": 6.2,
+      "unit": "MW",
+      "page": 4,
+      "source": "III.A"
+    },
+    {
+      "name": "central_power",
+      "value": 6,
+      "unit": "MW",
+      "page": 4,
+      "source": "III.A"
+    },
+    {
+      "name": "central_energy",
+      "value": 18,
+      "unit": "MWh",
+      "page": 4,
+      "source": "III.A"
+    },
+    {
+      "name": "central_distance",
+      "value": 1.56,
+      "unit": "km",
+      "page": 4,
+      "source": "III.A"
+    }
+  ],
+  "dimensional_status": "TABLE_I_PER_HOUR_VS_EQ4_H_OVER_8760_REQUIRES_AUTHOR_CLARIFICATION",
+  "interpretation": "Code preserves eq4 under explicit annual-rate sensitivity assumption; not calibrated",
+  "missing_originals": [
+    "TYN_201 exact revision and license",
+    "8760 raw profiles",
+    "per-asset repair and ratings",
+    "608 BESS bus/inverter mapping",
+    "central BESS bus",
+    "thermal parameters and temperatures"
+  ]
+}

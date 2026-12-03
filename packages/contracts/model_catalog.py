@@ -12,6 +12,10 @@ BUILTIN_MODEL_SPECS: dict[
     str,
     BuiltinModelSpec,
 ] = {
+    "research_ieee13": BuiltinModelSpec(
+        id="research_ieee13", name="IEEE13 research — PUBLIC TEST FEEDER WITH ASSUMPTIONS",
+        master_relative="../research/ieee13/Master.dss",
+    ),
     "ieee13": BuiltinModelSpec(
         id="ieee13",
         name="IEEE 13 Node Test Feeder",

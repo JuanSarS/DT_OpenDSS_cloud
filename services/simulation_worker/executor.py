@@ -37,6 +37,8 @@ from packages.contracts.results import SimulationResult
 from packages.simulation_core.custom_dss import custom_model_commands
 from packages.simulation_core.engine import OpenDSSContextEngine, QSTSSequence
 from packages.simulation_core.reliability import evaluate_reliability
+from packages.contracts.research import ResearchQuery
+from packages.simulation_core.research import ResearchJobs
 from services.simulation_worker.settings import worker_settings
 from services.simulation_worker.topology_resolver import (
     resolve_worker_topology,
@@ -86,6 +88,7 @@ class LocalSimulationExecutor:
         recycle_threshold: int = 162,
     ) -> None:
         self._recycle_threshold = recycle_threshold
+        self.research = ResearchJobs()
 
         self._sessions: dict[
             str,
@@ -456,6 +459,7 @@ class LocalSimulationExecutor:
         self,
         session_id: str,
     ) -> None:
+        self.research.cancel_session(session_id)
         async with self._registry_lock:
             runtime = self._sessions.pop(
                 session_id,
@@ -486,6 +490,8 @@ class LocalSimulationExecutor:
         self, runtime: LocalExecutionSession, command: WorkerInteractiveCommand,
     ) -> WorkerInteractiveReply:
         run = runtime.interactive_run
+        if isinstance(command, ResearchQuery):
+            return WorkerInteractiveReply(research=self.research.query(runtime.session_id, runtime, command))
         if isinstance(command, WorkerInitialize):
             if run and run.active and not command.reset:
                 raise InteractiveConflict("El worker ya tiene un QSTS activo.")

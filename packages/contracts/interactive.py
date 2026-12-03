@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from packages.contracts.models import QSTSConfig, QSTSSolveRequest, QSTSStepResult
 from packages.contracts.reliability import ReliabilityInputs, ReliabilityResult
+from packages.contracts.research import ResearchQuery
 
 IntervalSeconds = Annotated[float, Field(ge=0.1, le=3600, allow_inf_nan=False)]
 ExecutionMode = Literal["manual", "automatic"]
@@ -189,12 +190,13 @@ class WorkerStorage(RunReference):
 
 
 WorkerInteractiveCommand = Annotated[
-    WorkerInitialize | WorkerStep | WorkerSwitches | WorkerSwitch | WorkerStop | WorkerProbe | WorkerReliability | WorkerStorage,
+    WorkerInitialize | WorkerStep | WorkerSwitches | WorkerSwitch | WorkerStop | WorkerProbe | WorkerReliability | WorkerStorage | ResearchQuery,
     Field(discriminator="type"),
 ]
 
 
 class WorkerInteractiveReply(BaseModel):
+    research: dict | None = None
     switches: list[SwitchState] | None = None
     branches: list[NetworkBranch] | None = None
     result: InteractiveStepResult | None = None

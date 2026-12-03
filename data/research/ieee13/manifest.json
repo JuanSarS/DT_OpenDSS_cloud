@@ -1,0 +1,116 @@
+{
+  "schema": "research-case/v1",
+  "validity": "PUBLIC_TEST_FEEDER_WITH_ASSUMPTIONS",
+  "paper_case": "PAPER_REFERENCE_NOT_REPLICATED",
+  "master": "Master.dss",
+  "year": 2025,
+  "profile_source": "ASSUMED_ANALYTIC_FULL_YEAR; not repeated measured daily data",
+  "profile_formula": ".48+.20*(1+cos(2*pi*(day-32)/365))/2+.28*(1+cos(2*pi*(hour-19)/24))/2",
+  "customers": 15,
+  "assets": [
+    {
+      "asset_id": "Line.650632",
+      "asset_type": "Line",
+      "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+      "rating_source": "ASSUMED_RESEARCH_RATING",
+      "normamps": 450
+    },
+    {
+      "asset_id": "Line.632670",
+      "asset_type": "Line",
+      "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+      "rating_source": "ASSUMED_RESEARCH_RATING",
+      "normamps": 650
+    },
+    {
+      "asset_id": "Line.670671",
+      "asset_type": "Line",
+      "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+      "rating_source": "ASSUMED_RESEARCH_RATING",
+      "normamps": 650
+    },
+    {
+      "asset_id": "Line.671680",
+      "asset_type": "Line",
+      "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+      "rating_source": "ASSUMED_RESEARCH_RATING",
+      "normamps": 650
+    },
+    {
+      "asset_id": "Line.632633",
+      "asset_type": "Line",
+      "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+      "rating_source": "ASSUMED_RESEARCH_RATING",
+      "normamps": 650
+    },
+    {
+      "asset_id": "Line.632645",
+      "asset_type": "Line",
+      "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+      "rating_source": "ASSUMED_RESEARCH_RATING",
+      "normamps": 400
+    },
+    {
+      "asset_id": "Line.645646",
+      "asset_type": "Line",
+      "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+      "rating_source": "ASSUMED_RESEARCH_RATING",
+      "normamps": 400
+    },
+    {
+      "asset_id": "Line.692675",
+      "asset_type": "Line",
+      "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+      "rating_source": "ASSUMED_RESEARCH_RATING",
+      "normamps": 650
+    },
+    {
+      "asset_id": "Line.671684",
+      "asset_type": "Line",
+      "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+      "rating_source": "ASSUMED_RESEARCH_RATING",
+      "normamps": 400
+    },
+    {
+      "asset_id": "Line.684611",
+      "asset_type": "Line",
+      "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+      "rating_source": "ASSUMED_RESEARCH_RATING",
+      "normamps": 400
+    },
+    {
+      "asset_id": "Line.684652",
+      "asset_type": "Line",
+      "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+      "rating_source": "ASSUMED_RESEARCH_RATING",
+      "normamps": 400
+    },
+    {
+      "asset_id": "Line.671692",
+      "asset_type": "Line",
+      "classification": "ASSUMED_OVERHEAD_EQUIVALENT",
+      "rating_source": "ASSUMED_RESEARCH_RATING",
+      "normamps": 650
+    }
+  ],
+  "assumptions": [
+    "One experimental customer per original load, not 1396",
+    "Three single-phase regulators replaced by one explicitly assumed equivalent three-phase transformer to obtain a radial native meter zone",
+    "Ratings head 450A, other three-phase 650A / others 400A, not verified IEEE13 ampacities",
+    "Research repair 3h lines and 5h transformers, not inferred from EIA CAIDI",
+    "Fault rates from manuscript reference used as ASSUMED research inputs; all lines overhead-equivalent",
+    "BESS buses, sizes and PV are research assignments, not 608 residential devices or 1.56km location",
+    "PV irradiance constant: observed, NOT_ACTUATED by DERMS"
+  ],
+  "sources": [
+    {
+      "url": "https://sourceforge.net/p/electricdss/code/HEAD/tree/trunk/Distrib/IEEETestCases/13Bus/",
+      "local_file": "../../networks/ieee13/IEEE13Nodeckt.dss",
+      "sha256": "033ccd4005c6538e9de5b2218e83001802ce14fbc5b6c312896ae8cbc5d4a504"
+    }
+  ],
+  "files": {
+    "Master.dss": "fa32d6ed005f6d4eec92d32928dd5cdcf58258dc4ad806a98b533f2affd8c41c",
+    "annual_profile.csv": "e5ba000e23d1c405d9a8c420913dd4302cfd3fe84b974ffdd595257a06a4e4c9"
+  }
+}

@@ -19,6 +19,7 @@ COPY services/__init__.py ./services/__init__.py
 COPY services/simulation_worker ./services/simulation_worker
 
 COPY data/networks ./data/networks
+COPY data/research ./data/research
 
 RUN mkdir -p /app/data/runtime/custom_models \
     && useradd \
