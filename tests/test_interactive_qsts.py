@@ -158,6 +158,29 @@ def test_native_reliability_api_uses_session_worker_context(lab):
     assert response.json()["zone"]["saifi_interruptions_per_customer_year"] == pytest.approx(0.3)
 
 
+def test_model_native_transformer_storage_api_and_missing_fields(lab):
+    client, users, local = lab
+    path = create(client, users["owner"])
+    runtime = local._sessions[path.rsplit("/", 1)[1]]
+    runtime.engine.close()
+    runtime.engine = OpenDSSContextEngine(Path(__file__).parent / "fixtures/reliability/transformer_storage.dss")
+    run = initialize(client, path, users["owner"])
+    response = client.post(path + "/reliability/evaluate", headers=users["owner"], json={"run_id": run["run_id"]})
+    assert response.status_code == 200, response.text
+    assert response.json()["provenance"] == "compiled_explicit"
+    command = {**step_body(run["run_id"], 0), "bus": "load", "kw": 20}
+    applied = client.post(path + "/controls/storage/Storage.bess", headers=users["owner"], json=command)
+    assert applied.json()["soc_kwh"] == 50
+    reply = client.post(path + "/qsts/interactive/step", headers=users["owner"], json=step_body(run["run_id"], 0))
+    assert reply.status_code == 200, reply.text
+    assert reply.json()["result"]["storage"][0]["soc_after_kwh"] < 50
+    # Frozen model validation must survive temporary overrides and subsequent solves.
+    runtime.engine._model_reliability_inputs = (None, [dict(element="Transformer.service", field="Repair", expected_unit="h", source_file=None)])
+    response = client.post(path + "/reliability/evaluate", headers=users["owner"], json={"run_id": run["run_id"]})
+    assert response.status_code == 422
+    assert response.json()["detail"]["status"] == "MISSING_MODEL_DATA"
+
+
 def get_until(client, url, actor, ready, timeout=6):
     end = time.monotonic() + timeout
     while time.monotonic() < end:

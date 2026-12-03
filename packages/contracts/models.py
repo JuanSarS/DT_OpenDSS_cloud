@@ -39,6 +39,7 @@ class ModelSummary(BaseModel):
     num_buses: int
     num_nodes: int
     node_names: list[str]
+    model_validation: dict | None = None
 
 
 class SimulationSummary(BaseModel):
@@ -241,6 +242,9 @@ class QSTSConfig(BaseModel):
 
 
 class AssetTelemetry(BaseModel):
+    asset_type: str = "Line"
+    windings: list[dict] | None = None
+    terminals: list[dict] = Field(default_factory=list)
     asset_id: str
     bus_from: str
     bus_to: str
@@ -276,6 +280,8 @@ class QSTSStepResult(BaseModel):
     duration_hours: float | None = None
     measured_at_utc: datetime | None = None
     assets: list[AssetTelemetry] | None = None
+    storage: list[dict] = Field(default_factory=list)
+    pv: list[dict] = Field(default_factory=list)
 
 
 class QSTSResult(BaseModel):

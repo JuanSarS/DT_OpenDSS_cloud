@@ -6,28 +6,42 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from uuid import UUID
+
 from packages.common.custom_model_paths import CustomModelError
-from packages.contracts.errors import InteractiveConflict, InteractiveContextLost, SwitchNotFoundError
-from packages.contracts.interactive import (
-    WorkerInitialize, WorkerInteractiveCommand, WorkerInteractiveReply, WorkerProbe, WorkerStep,
-    WorkerStop, WorkerSwitch, WorkerSwitches, WorkerReliability, WorkerStorage,
+from packages.contracts.errors import (
+    InteractiveConflict,
+    InteractiveContextLost,
+    SwitchNotFoundError,
 )
-from packages.contracts.models import ModelSummary
-from packages.contracts.jobs import JobStatus, SimulationJob
-from packages.contracts.progress import SimulationProgress
-from packages.contracts.results import SimulationResult
-from packages.simulation_core.engine import OpenDSSContextEngine, QSTSSequence
-from packages.simulation_core.custom_dss import custom_model_commands
-from packages.simulation_core.reliability import evaluate_reliability
-from packages.contracts.execution  import (
+from packages.contracts.execution import (
     ExecutorSessionInfo,
     ProgressHandler,
 )
-
+from packages.contracts.interactive import (
+    WorkerInitialize,
+    WorkerInteractiveCommand,
+    WorkerInteractiveReply,
+    WorkerProbe,
+    WorkerReliability,
+    WorkerStep,
+    WorkerStop,
+    WorkerStorage,
+    WorkerSwitch,
+    WorkerSwitches,
+)
+from packages.contracts.jobs import JobStatus, SimulationJob
+from packages.contracts.models import ModelSummary
+from packages.contracts.progress import SimulationProgress
+from packages.contracts.results import SimulationResult
+from packages.simulation_core.custom_dss import custom_model_commands
+from packages.simulation_core.engine import OpenDSSContextEngine, QSTSSequence
+from packages.simulation_core.reliability import evaluate_reliability
+from services.simulation_worker.settings import worker_settings
 from services.simulation_worker.topology_resolver import (
     resolve_worker_topology,
 )
-from services.simulation_worker.settings import worker_settings
+
+
 class LocalJobCancelled(Exception):
     """Internal cooperative cancellation signal."""
 
@@ -503,7 +517,8 @@ class LocalSimulationExecutor:
             return WorkerInteractiveReply()
         engine = runtime.engine
         if isinstance(command, WorkerReliability):
-            return WorkerInteractiveReply(reliability=evaluate_reliability(engine._ctx, command.inputs))
+            return WorkerInteractiveReply(reliability=evaluate_reliability(
+                engine._ctx, command.inputs, model_inputs=engine._model_reliability_inputs))
         if isinstance(command, WorkerSwitches):
             return WorkerInteractiveReply(switches=[engine.switch_state(name) for name in run.catalog.values()])
         if isinstance(command, WorkerStop):

@@ -5,17 +5,39 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.routing import APIRoute
 
 from packages.contracts.errors import (
-    AccessDeniedError, InteractiveConflict, InteractiveContextLost, InteractiveExecutionError,
-    OverloadedError, QuotaExceededError, SimulationNotFoundError, SwitchNotFoundError,
+    AccessDeniedError,
+    InteractiveConflict,
+    InteractiveContextLost,
+    InteractiveExecutionError,
+    OverloadedError,
+    QuotaExceededError,
+    SimulationNotFoundError,
+    SwitchNotFoundError,
 )
 from packages.contracts.interactive import (
-    InteractiveStart, InteractiveState, InteractiveStepResponse, InteractiveStepResult, IntervalCommand,
-    ModeCommand, NetworkBranch, Participant, ParticipantUpdate, RunReference, StepCommand,
-    SwitchCommand, SwitchOperation, SwitchState,
-    ReliabilityCommand, StorageCommand, StorageResult,
+    InteractiveStart,
+    InteractiveState,
+    InteractiveStepResponse,
+    InteractiveStepResult,
+    IntervalCommand,
+    ModeCommand,
+    NetworkBranch,
+    Participant,
+    ParticipantUpdate,
+    ReliabilityCommand,
+    RunReference,
+    StepCommand,
+    StorageCommand,
+    StorageResult,
+    SwitchCommand,
+    SwitchOperation,
+    SwitchState,
 )
 from packages.contracts.reliability import ReliabilityResult, ThermalHistoryRequest
-from packages.simulation_core.thermal_history import AssetStressHistory, stress_from_qsts
+from packages.simulation_core.thermal_history import (
+    AssetStressHistory,
+    stress_from_qsts,
+)
 from services.api_manager.auth.dependencies import CurrentUser
 from services.api_manager.auth.users import load_users
 from services.api_manager.orchestration.container import simulation_service
@@ -66,7 +88,10 @@ controls = APIRouter(
 
 @router.post("/reliability/evaluate", response_model=ReliabilityResult, tags=["Confiabilidad"])
 async def reliability(session_id: str, command: ReliabilityCommand, user: CurrentUser) -> ReliabilityResult:
-    return await simulation_service.interactive.reliability(session_id, command, user.username, user.role == "admin")
+    result = await simulation_service.interactive.reliability(session_id, command, user.username, user.role == "admin")
+    if result.status == "MISSING_MODEL_DATA":
+        raise HTTPException(422, detail=result.model_dump(mode="json"))
+    return result
 
 
 @router.post("/controls/storage/{element:path}", response_model=StorageResult, tags=["DER"])

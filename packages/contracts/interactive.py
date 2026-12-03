@@ -153,11 +153,11 @@ class WorkerProbe(RunReference):
 
 class WorkerReliability(RunReference):
     type: Literal["reliability"] = "reliability"
-    inputs: ReliabilityInputs
+    inputs: ReliabilityInputs | None = None
 
 
 class ReliabilityCommand(RunReference):
-    inputs: ReliabilityInputs
+    inputs: ReliabilityInputs | None = None
 
 
 class StorageCommand(StepCommand):
@@ -171,6 +171,10 @@ class StorageResult(BaseModel):
     requested_kw: float
     observed_kw: float | None = None
     soc_percent: float | None = None
+    soc_kwh: float | None = None
+    capacity_kwh: float | None = None
+    applied_kw: float | None = None
+    duration_hours: float = 0
     state: str | None = None
     converged: bool | None = None
     message: str | None = None

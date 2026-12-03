@@ -1,5 +1,27 @@
 # Estado de DT_OpenDSS_cloud
 
+## 2026-12-03 · Física Storage y confiabilidad con transformadores
+
+Rama `codex/motor-opendss-confiabilidad`; inicio `a42646b` limpio. Se preservaron
+evidencias históricas. La solicitud actual autoriza implementación y commits locales.
+Contrato actualizado en `docs/reliability/ENGINE_CONTRACT.md`. Nuevos tests nativos
+de 24 h/48 pasos, reserva/capacidad, contextos equivalentes, transformador, datos
+faltantes y agregación de zonas disjuntas. El SOC físico permanece en OpenDSS.
+
+Fuentes consultadas: manuscrito local
+`C:/Universidad/Tesis Maestria/Quantifying_DERMS_performance_v0.docx` (tablas I/II,
+ecuaciones 1–4), plan maestro y documentación EPRI/DSS-Extensions.
+El plan maestro propone optimizar SAIDI/SAIFI; prevalece la solicitud actual de
+objetivo operativo con evaluación anual posterior. La fórmula lineal de estrés
+anterior continúa experimental y no es una implementación de las ecuaciones del
+manuscrito. No se asignaron calibraciones nuevas ni temperaturas hot-spot.
+
+Pendiente para uso científico: modelo TYN_201/perfiles originales, parámetros
+térmicos y calibración, correspondencias CIM verificadas, cobertura precisa de
+protecciones y validación de zonas complejas. No se ejecutó AWS ni Ollama real.
+El sandbox bloquea socketpair de asyncio Windows; pruebas HTTP necesitan ejecución
+local fuera de él. No requiere cambios de configuración global de la máquina.
+
 ## 2026-11-25 · QSTS interactivo y operación colaborativa
 
 Implementado en la rama local `codex/fix-collaboration-custom-models` sobre `7448c6e6d3f520a8d22bd3ede6f47589963fa4b6`. La fase de colaboración y modelos fue aceptada antes de esta implementación. La guía vigente de API, arranque y navegador está en `INTERACTIVE_QSTS.md`.

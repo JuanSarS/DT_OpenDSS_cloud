@@ -28,12 +28,17 @@ class MeterZone(BaseModel):
 
 
 class ReliabilityResult(BaseModel):
-    status: Literal["ZONE_ONLY", "MISSING_DATA"]
+    status: Literal["ZONE_ONLY", "MISSING_DATA", "MISSING_MODEL_DATA"]
     source: str
     horizon: Literal["annual"] = "annual"
     assume_restoration: bool
     zone: MeterZone | None = None
+    zones: list[MeterZone] = Field(default_factory=list)
     reason: str | None = None
+    missing: list[dict] = Field(default_factory=list)
+    parameters: list[dict] = Field(default_factory=list)
+    provenance: str | None = None
+    transformer_thermal_ageing: Literal["NOT_EVALUATED"] = "NOT_EVALUATED"
 
 
 class ThermalHistoryRequest(BaseModel):

@@ -1,5 +1,49 @@
 # Contrato experimental para DERMS_TKG
 
+## Revisión 2026-12-03 (aditiva)
+
+`POST .../reliability/evaluate` permite omitir `inputs`: `{"run_id":"<uuid>"}`.
+El worker lee tasas de líneas y transformadores, reparación, permanencia y clientes
+del modelo compilado. Guarda la validación al cargar, antes de cualquier override.
+AltDSS `Obj_ToJSON(0)` identifica propiedades explícitas incluso en Redirect/Compile;
+no acredita valores por defecto ni inventa archivo de origen (`source_file: null`).
+Si faltan datos devuelve HTTP 422 con `detail.status: MISSING_MODEL_DATA` y
+`missing: [{element,field,expected_unit,source_file,reason}]`.
+Los overrides anteriores siguen admitidos con procedencia `caller_supplied_override`.
+`parameters` contiene las tasas efectivas usadas, `zones` los resultados nativos.
+Se comprueba radialidad, cobertura de cargas y ramas y ausencia de solapamiento.
+Zonas disjuntas se agregan ponderando por clientes; `zone` conserva el resultado
+compatible. Sigue siendo una evaluación anual, no un índice instantáneo QSTS.
+
+`GET /simulations/{session_id}` incluye `model_summary.model_validation`, disponible
+antes del QSTS. Su alcance son propiedades explícitas; no certifica aún las zonas
+(`zone_validation: NOT_EVALUATED`). La evaluación nativa valida las zonas.
+
+Con `telemetry: true`, `assets` incorpora transformadores: `asset_type`, `windings`
+(conexión, kV, kVA, kVA observado, corrientes A y utilización por devanado),
+y `terminals` con corrientes A, tensiones V/pu y potencia kW/kvar por terminal.
+La utilización del transformador es el máximo de suma de |S_fase| / kVA nominal
+de cada devanado; no se compara A con kVA. Líneas también incluyen `terminals`.
+`transformer_thermal_ageing: NOT_EVALUATED` no impide usar tasas explícitas.
+
+Cada paso contiene `storage` y `pv`, incluso sin telemetría de ramas. Storage informa
+`soc_before_kwh`, `soc_after_kwh`, `soc_before_percent`, `soc_after_percent`,
+`capacity_kwh`, `reserve_kwh`, `requested_kw`, `applied_kw`, `observed_kw`,
+`duration_hours`, eficiencias, pérdidas en reposo, estado y restricciones activas.
+`requested_kw` puede ser null para dispositivos controlados por el modelo.
+Positivo descarga, negativo carga. `observed_kw` corresponde a la solución del
+intervalo; SOC final se lee después de la integración nativa de OpenDSS.
+La consigna usa SolveSnap sin integración; solo `step` avanza energía. La respuesta
+inmediata añade `soc_kwh`, `capacity_kwh`, `applied_kw`, `duration_hours: 0`.
+Se rechaza control externo con StorageController/InvControl habilitado para evitar
+consignas en conflicto; no se deshabilitan controles del modelo silenciosamente.
+
+Fixture experimental reproducible: `tests/fixtures/reliability/transformer_storage.dss`.
+No representa IEEE13 ni el alimentador de 1.396 clientes del manuscrito.
+
+Las secciones siguientes conservan los ejemplos del contrato anterior; para campos
+y capacidades ampliadas prevalece esta revisión.
+
 Usar autenticación existente por cookie o Bearer. Las rutas pertenecen a una sesión y una ejecución interactiva. El propietario u operador puede enviar consignas y evaluar confiabilidad; un espectador puede leer resultados e historial. Se serializan las operaciones y se conserva afinidad al worker; el estado interactivo reside en memoria. OpenAPI describe los modelos vigentes.
 
 ## Telemetría QSTS
