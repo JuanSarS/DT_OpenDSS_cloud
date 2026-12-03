@@ -112,13 +112,31 @@ foreach ($command in @("aws", "docker", "git")) {
     }
 }
 
-Write-Host "[1] Validando identidad AWS"
+Write-Host "[1] Validando identidad AWS" -ForegroundColor Cyan
 
-$identity = Invoke-Aws sts get-caller-identity --output json
-if ($LASTEXITCODE -ne 0) { 
-    Write-Host "No hay autenticacion AWS valida." 
-    aws login --profile opendss-deployer
+try {
+    $identity = Invoke-Aws sts get-caller-identity --output json
+}
+catch {
+    Write-Host "Sesion AWS no valida o expirada." -ForegroundColor Yellow
+    Write-Host "Iniciando sesion con el perfil: $Profile" -ForegroundColor Cyan
+
+    aws login --profile $Profile
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Error de autenticacion AWS. Despliegue cancelado."
     }
+
+    try {
+        $identity = Invoke-Aws sts get-caller-identity --output json
+    }
+    catch {
+        throw "No fue posible validar la identidad AWS despues del login. Despliegue cancelado."
+    }
+}
+
+Write-Host "[OK] Identidad AWS validada." -ForegroundColor Green
+
 $identity | Set-Content -Encoding utf8 (Join-Path $EvidenceDir "aws_identity.json")
 Write-Host $identity
 
