@@ -1,0 +1,122 @@
+file,line,column,code,message
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\data\networks\ieee8500\AddBusXY.py,17,6,SIM115,Use a context manager for opening files
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\data\networks\ieee8500\AddBusXY.py,43,6,SIM115,Use a context manager for opening files
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\data\networks\ieee8500\AddBusXY.py,54,32,UP032,Use f-string instead of `format` call
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\data\networks\ieee8500\AddBusXY.py,54,59,UP032,Use f-string instead of `format` call
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\load\locustfile.py,78,16,BLE001,Do not catch blind exception: `Exception`
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\common\custom_model_paths.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\contracts\__init__.py,13,11,RUF022,`__all__` is not sorted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\contracts\auth.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\contracts\errors.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\contracts\errors.py,91,46,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\contracts\execution.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\contracts\execution.py,4,1,UP035,"Import from `collections.abc` instead: `Awaitable`, `Callable`"
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\contracts\jobs.py,53,46,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\contracts\jobs.py,62,52,UP037,Remove quotes from type annotation
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\contracts\ports.py,1,1,UP035,Import from `collections.abc` instead: `Callable`
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\contracts\ports.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\contracts\progress.py,87,46,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\contracts\results.py,38,46,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\contracts\results.py,42,42,UP037,Remove quotes from type annotation
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\contracts\worker_api.py,39,10,UP037,Remove quotes from type annotation
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\simulation_core\custom_dss.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\simulation_core\custom_dss.py,34,26,SIM905,Consider using a list literal instead of `str.split`
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\simulation_core\qsts_profiles.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\packages\simulation_core\topology_catalog.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\bootstrap_ieee13.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\bootstrap_ieee_models.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\build_evidence_index.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\build_evidence_index.py,20,40,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\contracts_smoke.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\executor_isolation_smoke.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\executor_isolation_smoke.py,9,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\executor_recycle_smoke.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\executor_smoke.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\ieee8500_smoke.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\ieee8500_smoke.py,11,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\ieee8500_smoke.py,14,31,F841,Local variable `exc` is assigned to but never used
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\ieee8500_smoke.py,19,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\init_local_secrets.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\latency_test.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\latency_test.py,426,9,SIM102,Use a single `if` statement instead of nested `if` statements
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\latency_test.py,445,13,S110,"`try`-`except`-`pass` detected, consider logging the exception"
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\latency_test.py,445,20,BLE001,Do not catch blind exception: `Exception`
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\latency_test.py,463,13,S110,"`try`-`except`-`pass` detected, consider logging the exception"
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\latency_test.py,463,20,BLE001,Do not catch blind exception: `Exception`
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\latency_test.py,603,20,BLE001,Do not catch blind exception: `Exception`
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\latency_test.py,645,9,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\performance_campaign.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\performance_campaign.py,67,30,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\performance_campaign.py,171,20,BLE001,Do not catch blind exception: `Exception`
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\qsts_smoke.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\qsts_smoke.py,11,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\qsts_smoke.py,88,30,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\qsts_ws_smoke.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\remote_executor_smoke.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\smoke_test.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\scripts\worker_http_smoke.py,8,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\api\routes\metrics.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\api\routes\models.py,40,68,B008,"Do not perform function call `File` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\api\routes\simulations.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\auth\dependencies.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\auth\jwt.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\auth\jwt.py,33,9,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\auth\passwords.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\auth\routes.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\auth\routes.py,37,44,B008,"Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable"
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\execution\__init__.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\execution\__init__.py,11,11,RUF022,`__all__` is not sorted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\execution\factory.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\execution\remote_executor.py,95,9,SIM117,Use a single `with` statement with multiple contexts instead of nested `with` statements
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\execution\remote_executor.py,211,16,BLE001,Do not catch blind exception: `Exception`
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\execution\worker_pool.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\main.py,15,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\orchestration\container.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\orchestration\interactive_service.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\orchestration\interactive_service.py,27,5,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\orchestration\interactive_service.py,72,41,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\orchestration\interactive_service.py,396,40,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\orchestration\simulation_service.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\orchestration\simulation_service.py,118,35,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\orchestration\simulation_service.py,532,47,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\orchestration\simulation_service.py,570,39,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\security\events.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\security\events.py,43,39,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\security\proxy.py,3,1,UP035,Import from `collections.abc` instead: `Mapping`
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\security\rate_limit.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\api_manager\security\routes.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\simulation_worker\main.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\simulation_worker\main.py,19,37,F401,`packages.contracts.jobs.JobStatus` imported but unused
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\simulation_worker\main.py,254,20,UP041,Replace aliased errors with `TimeoutError`
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\simulation_worker\main.py,270,16,BLE001,Do not catch blind exception: `Exception`
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\simulation_worker\security.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\services\simulation_worker\topology_resolver.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\conftest.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\security\test_auth.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\test_collaboration_access.py,92,5,SIM117,Use a single `with` statement with multiple contexts instead of nested `with` statements
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\test_custom_models.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\test_qsts_engine.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\test_reliability_native.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\test_thermal_history.py,8,14,C408,Unnecessary `dict()` call (rewrite as a literal)
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\test_thermal_history.py,9,30,C408,Unnecessary `dict()` call (rewrite as a literal)
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\test_thermal_history.py,10,30,C408,Unnecessary `dict()` call (rewrite as a literal)
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\test_thermal_history.py,26,51,C408,Unnecessary `dict()` call (rewrite as a literal)
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\test_thermal_history.py,31,20,C408,Unnecessary `dict()` call (rewrite as a literal)
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\test_thermal_history.py,32,20,C408,Unnecessary `dict()` call (rewrite as a literal)
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\test_ws_basic.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\unit\execution\test_executor_interface.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tests\unit\execution\test_worker_discovery.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tools\evidence\cloud_mvp_evidence.py,9,21,F401,`pathlib.Path` imported but unused
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tools\evidence\common.py,8,1,UP035,Import from `collections.abc` instead: `Iterable`
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tools\evidence\common.py,12,25,UP017,Use `datetime.UTC` alias
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tools\evidence\deliverable1_multicontext.py,8,21,F401,`pathlib.Path` imported but unused
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tools\evidence\resilience_client.py,1,1,I001,Import block is un-sorted or un-formatted
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tools\evidence\resilience_client.py,84,43,RUF007,Prefer `itertools.pairwise()` over `zip()` when iterating over successive pairs
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tools\evidence\security_cloud_evidence.py,8,21,F401,`pathlib.Path` imported but unused
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tools\evidence\security_cloud_evidence.py,100,21,PERF101,Do not cast an iterable to `list` before iterating over it
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tools\evidence\security_cloud_evidence.py,126,13,S110,"`try`-`except`-`pass` detected, consider logging the exception"
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tools\evidence\security_cloud_evidence.py,126,20,BLE001,Do not catch blind exception: `Exception`
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tools\evidence\security_cloud_evidence.py,131,13,S110,"`try`-`except`-`pass` detected, consider logging the exception"
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tools\evidence\security_cloud_evidence.py,131,20,BLE001,Do not catch blind exception: `Exception`
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tools\security_lab\token_tamper_demo.py,5,26,F401,`urllib.parse.urlparse` imported but unused
+C:\Universidad\Monitoria\DT_OpenDSS_cloud\tools\security_lab\token_tamper_demo.py,32,17,RUF059,Unpacked variable `payload` is never used
