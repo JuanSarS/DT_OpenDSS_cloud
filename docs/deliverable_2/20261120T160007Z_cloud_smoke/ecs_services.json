@@ -1,0 +1,249 @@
+﻿{
+    "services": [
+        {
+            "serviceArn": "arn:aws:ecs:us-east-2:570220874903:service/opendss-thesis-cluster/opendss-thesis-api",
+            "serviceName": "opendss-thesis-api",
+            "clusterArn": "arn:aws:ecs:us-east-2:570220874903:cluster/opendss-thesis-cluster",
+            "loadBalancers": [
+                {
+                    "targetGroupArn": "arn:aws:elasticloadbalancing:us-east-2:570220874903:targetgroup/opendss-thesis-api/40acde98725ccfda",
+                    "containerName": "api-manager",
+                    "containerPort": 8000
+                }
+            ],
+            "serviceRegistries": [],
+            "status": "ACTIVE",
+            "desiredCount": 1,
+            "runningCount": 1,
+            "pendingCount": 0,
+            "launchType": "FARGATE",
+            "platformVersion": "LATEST",
+            "platformFamily": "Linux",
+            "taskDefinition": "arn:aws:ecs:us-east-2:570220874903:task-definition/opendss-thesis-api-manager:11",
+            "deploymentConfiguration": {
+                "deploymentCircuitBreaker": {
+                    "enable": false,
+                    "rollback": false,
+                    "resetOnHealthyTask": true,
+                    "thresholdConfiguration": {
+                        "type": "BOUNDED_PERCENT",
+                        "value": 50
+                    }
+                },
+                "maximumPercent": 200,
+                "minimumHealthyPercent": 100,
+                "strategy": "ROLLING",
+                "bakeTimeInMinutes": 0
+            },
+            "deployments": [
+                {
+                    "id": "ecs-svc/1887224517592967810",
+                    "status": "PRIMARY",
+                    "taskDefinition": "arn:aws:ecs:us-east-2:570220874903:task-definition/opendss-thesis-api-manager:11",
+                    "desiredCount": 1,
+                    "pendingCount": 0,
+                    "runningCount": 1,
+                    "failedTasks": 0,
+                    "createdAt": "2026-11-20T10:56:12.436000-05:00",
+                    "updatedAt": "2026-11-20T10:57:37.310000-05:00",
+                    "launchType": "FARGATE",
+                    "platformVersion": "1.4.0",
+                    "platformFamily": "Linux",
+                    "networkConfiguration": {
+                        "awsvpcConfiguration": {
+                            "subnets": [
+                                "subnet-013f8d997bb67fc5e",
+                                "subnet-09ae9f70d240ced1d"
+                            ],
+                            "securityGroups": [
+                                "sg-02055cf3a52e16144"
+                            ],
+                            "assignPublicIp": "ENABLED"
+                        }
+                    },
+                    "rolloutState": "COMPLETED",
+                    "rolloutStateReason": "ECS deployment ecs-svc/1887224517592967810 completed."
+                }
+            ],
+            "roleArn": "arn:aws:iam::570220874903:role/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS",
+            "events": [
+                {
+                    "id": "5ba717b6-e0c9-44a7-94cc-51663297b2f5",
+                    "createdAt": "2026-11-20T10:57:37.371000-05:00",
+                    "message": "(service opendss-thesis-api) has reached a steady state."
+                },
+                {
+                    "id": "9e669ae8-0276-424f-b4c3-47e0e7daee03",
+                    "createdAt": "2026-11-20T10:57:37.370000-05:00",
+                    "message": "(service opendss-thesis-api) (deployment ecs-svc/1887224517592967810) deployment completed."
+                },
+                {
+                    "id": "866fecb5-a04d-4293-9908-7f465be53705",
+                    "createdAt": "2026-11-20T10:56:56.770000-05:00",
+                    "message": "(service opendss-thesis-api) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-2:570220874903:targetgroup/opendss-thesis-api/40acde98725ccfda)"
+                },
+                {
+                    "id": "7481afbd-6630-4c74-9ab7-d55554fb50fb",
+                    "createdAt": "2026-11-20T10:56:25.357000-05:00",
+                    "message": "(service opendss-thesis-api) has started 1 tasks: (task ef62e1c8255a4355bc37a5dfb45fe9ac)."
+                }
+            ],
+            "createdAt": "2026-11-20T10:56:12.436000-05:00",
+            "currentServiceRevisions": [
+                {
+                    "arn": "arn:aws:ecs:us-east-2:570220874903:service-revision/opendss-thesis-cluster/opendss-thesis-api/1887224517592967810",
+                    "requestedTaskCount": 1,
+                    "runningTaskCount": 1,
+                    "pendingTaskCount": 0
+                }
+            ],
+            "placementConstraints": [],
+            "placementStrategy": [],
+            "networkConfiguration": {
+                "awsvpcConfiguration": {
+                    "subnets": [
+                        "subnet-013f8d997bb67fc5e",
+                        "subnet-09ae9f70d240ced1d"
+                    ],
+                    "securityGroups": [
+                        "sg-02055cf3a52e16144"
+                    ],
+                    "assignPublicIp": "ENABLED"
+                }
+            },
+            "healthCheckGracePeriodSeconds": 60,
+            "schedulingStrategy": "REPLICA",
+            "deploymentController": {
+                "type": "ECS"
+            },
+            "createdBy": "arn:aws:iam::570220874903:user/opendss-deployer",
+            "enableECSManagedTags": false,
+            "propagateTags": "NONE",
+            "enableExecuteCommand": false,
+            "availabilityZoneRebalancing": "ENABLED",
+            "resourceManagementType": "CUSTOMER"
+        },
+        {
+            "serviceArn": "arn:aws:ecs:us-east-2:570220874903:service/opendss-thesis-cluster/opendss-thesis-worker",
+            "serviceName": "opendss-thesis-worker",
+            "clusterArn": "arn:aws:ecs:us-east-2:570220874903:cluster/opendss-thesis-cluster",
+            "loadBalancers": [],
+            "serviceRegistries": [
+                {
+                    "registryArn": "arn:aws:servicediscovery:us-east-2:570220874903:service/srv-kk6qsqqrsw2vav77"
+                }
+            ],
+            "status": "ACTIVE",
+            "desiredCount": 3,
+            "runningCount": 3,
+            "pendingCount": 0,
+            "launchType": "FARGATE",
+            "platformVersion": "LATEST",
+            "platformFamily": "Linux",
+            "taskDefinition": "arn:aws:ecs:us-east-2:570220874903:task-definition/opendss-thesis-simulation-worker:10",
+            "deploymentConfiguration": {
+                "deploymentCircuitBreaker": {
+                    "enable": false,
+                    "rollback": false,
+                    "resetOnHealthyTask": true,
+                    "thresholdConfiguration": {
+                        "type": "BOUNDED_PERCENT",
+                        "value": 50
+                    }
+                },
+                "maximumPercent": 200,
+                "minimumHealthyPercent": 50,
+                "strategy": "ROLLING",
+                "bakeTimeInMinutes": 0
+            },
+            "deployments": [
+                {
+                    "id": "ecs-svc/6413059071693239308",
+                    "status": "PRIMARY",
+                    "taskDefinition": "arn:aws:ecs:us-east-2:570220874903:task-definition/opendss-thesis-simulation-worker:10",
+                    "desiredCount": 3,
+                    "pendingCount": 0,
+                    "runningCount": 3,
+                    "failedTasks": 0,
+                    "createdAt": "2026-11-20T10:56:07.651000-05:00",
+                    "updatedAt": "2026-11-20T10:58:27.482000-05:00",
+                    "launchType": "FARGATE",
+                    "platformVersion": "1.4.0",
+                    "platformFamily": "Linux",
+                    "networkConfiguration": {
+                        "awsvpcConfiguration": {
+                            "subnets": [
+                                "subnet-013f8d997bb67fc5e",
+                                "subnet-09ae9f70d240ced1d"
+                            ],
+                            "securityGroups": [
+                                "sg-0371a73015a6bb39c"
+                            ],
+                            "assignPublicIp": "ENABLED"
+                        }
+                    },
+                    "rolloutState": "COMPLETED",
+                    "rolloutStateReason": "ECS deployment ecs-svc/6413059071693239308 completed."
+                }
+            ],
+            "roleArn": "arn:aws:iam::570220874903:role/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS",
+            "events": [
+                {
+                    "id": "e4af8bf1-32e6-4979-9efa-2660ed4a3d43",
+                    "createdAt": "2026-11-20T10:58:27.544000-05:00",
+                    "message": "(service opendss-thesis-worker) has reached a steady state."
+                },
+                {
+                    "id": "d5ae8d4a-3f35-402f-9879-3dac2a283e48",
+                    "createdAt": "2026-11-20T10:58:27.543000-05:00",
+                    "message": "(service opendss-thesis-worker) (deployment ecs-svc/6413059071693239308) deployment completed."
+                },
+                {
+                    "id": "d4bfc9b1-2674-4a31-b9db-8cda80b29f58",
+                    "createdAt": "2026-11-20T10:56:47.517000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 2 tasks: (task 6dd4477adcd64459aeb5b860d5476c8a) (task 7698941a720742bfaea7dfd767d56007)."
+                },
+                {
+                    "id": "315e333b-9620-4755-94a7-956b27d75858",
+                    "createdAt": "2026-11-20T10:56:26.378000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 1 tasks: (task bf88194cd74d4c78857fdeb775f473ab)."
+                }
+            ],
+            "createdAt": "2026-11-20T10:56:07.651000-05:00",
+            "currentServiceRevisions": [
+                {
+                    "arn": "arn:aws:ecs:us-east-2:570220874903:service-revision/opendss-thesis-cluster/opendss-thesis-worker/6413059071693239308",
+                    "requestedTaskCount": 3,
+                    "runningTaskCount": 3,
+                    "pendingTaskCount": 0
+                }
+            ],
+            "placementConstraints": [],
+            "placementStrategy": [],
+            "networkConfiguration": {
+                "awsvpcConfiguration": {
+                    "subnets": [
+                        "subnet-013f8d997bb67fc5e",
+                        "subnet-09ae9f70d240ced1d"
+                    ],
+                    "securityGroups": [
+                        "sg-0371a73015a6bb39c"
+                    ],
+                    "assignPublicIp": "ENABLED"
+                }
+            },
+            "healthCheckGracePeriodSeconds": 0,
+            "schedulingStrategy": "REPLICA",
+            "deploymentController": {
+                "type": "ECS"
+            },
+            "createdBy": "arn:aws:iam::570220874903:user/opendss-deployer",
+            "enableECSManagedTags": false,
+            "propagateTags": "NONE",
+            "enableExecuteCommand": false,
+            "availabilityZoneRebalancing": "ENABLED",
+            "resourceManagementType": "CUSTOMER"
+        }
+    ],
+    "failures": []
+}

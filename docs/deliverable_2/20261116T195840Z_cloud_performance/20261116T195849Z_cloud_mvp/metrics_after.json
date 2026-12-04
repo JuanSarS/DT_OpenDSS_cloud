@@ -1,0 +1,98 @@
+{
+  "timestamp": 1794859391.6971276,
+  "started_at": 1794858964.6712415,
+  "process": {
+    "pid": 1,
+    "rss_mb": 67.285,
+    "cpu_percent": 20.1,
+    "threads": 8
+  },
+  "sessions": {
+    "active": 0,
+    "running": 0,
+    "completed": 0,
+    "error": 0,
+    "worker_count": 1,
+    "healthy_workers": 1,
+    "unhealthy_workers": 0,
+    "sessions_per_worker": {
+      "http://10.42.1.40:8100": 0
+    },
+    "worker_failures": 0,
+    "job_retries": 0
+  },
+  "rest": {
+    "session_create_ms": {
+      "count": 2,
+      "mean": 233.594,
+      "min": 120.759,
+      "p50": 233.594,
+      "p95": 335.146,
+      "p99": 344.173,
+      "max": 346.43
+    },
+    "qsts_request_ms": {
+      "count": 2,
+      "mean": 155.638,
+      "min": 132.833,
+      "p50": 155.638,
+      "p95": 176.163,
+      "p99": 177.987,
+      "max": 178.443
+    },
+    "get_results_ms": {
+      "count": 2,
+      "mean": 0.061,
+      "min": 0.06,
+      "p50": 0.061,
+      "p95": 0.062,
+      "p99": 0.062,
+      "max": 0.062
+    }
+  },
+  "snapshot": {
+    "solve_count": 0,
+    "solve": {
+      "count": 0,
+      "mean": 0.0,
+      "min": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+    }
+  },
+  "qsts": {
+    "runs": 2,
+    "total_steps": 6,
+    "elapsed": {
+      "count": 2,
+      "mean": 39.394,
+      "min": 4.048,
+      "p50": 39.394,
+      "p95": 71.205,
+      "p99": 74.033,
+      "max": 74.74
+    },
+    "step": {
+      "count": 6,
+      "mean": 11.653,
+      "min": 0.659,
+      "p50": 10.243,
+      "p95": 25.129,
+      "p99": 26.027,
+      "max": 26.252
+    }
+  },
+  "counters": {
+    "qsts_runs": 2,
+    "qsts_total_steps": 6
+  },
+  "sample_count": {
+    "session_create_ms": 2,
+    "qsts_elapsed_ms": 2,
+    "qsts_step_ms": 6,
+    "qsts_request_ms": 2,
+    "get_results_ms": 2
+  }
+}

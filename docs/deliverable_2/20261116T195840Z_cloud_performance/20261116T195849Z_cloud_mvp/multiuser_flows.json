@@ -1,0 +1,50 @@
+[
+  {
+    "username": "user1",
+    "session_id": "a9693b8c-0ff2-47ab-907e-bda99d532aad",
+    "worker_identity": "http://10.42.1.40:8100",
+    "topology": "ieee123",
+    "event_types": [
+      "snapshot",
+      "simulation_started",
+      "model_loaded",
+      "solving",
+      "qsts_progress",
+      "qsts_progress",
+      "qsts_progress",
+      "result",
+      "completed"
+    ],
+    "progress_steps": [
+      1,
+      2,
+      3
+    ],
+    "result_steps": 3,
+    "status": "PASS"
+  },
+  {
+    "username": "user2",
+    "session_id": "e257692b-3306-4e6a-8703-7a245451ab5f",
+    "worker_identity": "http://10.42.1.40:8100",
+    "topology": "ieee8500",
+    "event_types": [
+      "snapshot",
+      "simulation_started",
+      "model_loaded",
+      "solving",
+      "qsts_progress",
+      "qsts_progress",
+      "qsts_progress",
+      "result",
+      "completed"
+    ],
+    "progress_steps": [
+      1,
+      2,
+      3
+    ],
+    "result_steps": 3,
+    "status": "PASS"
+  }
+]

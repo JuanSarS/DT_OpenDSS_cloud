@@ -1,0 +1,16 @@
+{
+  "models": [
+    "ieee13",
+    "ieee34",
+    "ieee123",
+    "ieee8500"
+  ],
+  "levels": [
+    2,
+    4,
+    8,
+    16
+  ],
+  "sequential_runs": 16,
+  "criterion": "hash exacto del resultado excluyendo session_id y elapsed_ms"
+}

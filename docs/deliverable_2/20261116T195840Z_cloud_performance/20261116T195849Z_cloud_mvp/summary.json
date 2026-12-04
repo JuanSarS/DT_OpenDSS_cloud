@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "base_url": "https://d27cgshf0jdltd.cloudfront.net",
+  "users": [
+    "user1",
+    "user2"
+  ],
+  "flows": [
+    {
+      "username": "user1",
+      "session_id": "a9693b8c-0ff2-47ab-907e-bda99d532aad",
+      "worker_identity": "http://10.42.1.40:8100",
+      "topology": "ieee123",
+      "event_types": [
+        "snapshot",
+        "simulation_started",
+        "model_loaded",
+        "solving",
+        "qsts_progress",
+        "qsts_progress",
+        "qsts_progress",
+        "result",
+        "completed"
+      ],
+      "progress_steps": [
+        1,
+        2,
+        3
+      ],
+      "result_steps": 3,
+      "status": "PASS"
+    },
+    {
+      "username": "user2",
+      "session_id": "e257692b-3306-4e6a-8703-7a245451ab5f",
+      "worker_identity": "http://10.42.1.40:8100",
+      "topology": "ieee8500",
+      "event_types": [
+        "snapshot",
+        "simulation_started",
+        "model_loaded",
+        "solving",
+        "qsts_progress",
+        "qsts_progress",
+        "qsts_progress",
+        "result",
+        "completed"
+      ],
+      "progress_steps": [
+        1,
+        2,
+        3
+      ],
+      "result_steps": 3,
+      "status": "PASS"
+    }
+  ],
+  "models_available": [
+    "ieee13",
+    "ieee34",
+    "ieee123",
+    "ieee8500"
+  ],
+  "worker_metrics": {
+    "active": 0,
+    "running": 0,
+    "completed": 0,
+    "error": 0,
+    "worker_count": 1,
+    "healthy_workers": 1,
+    "unhealthy_workers": 0,
+    "sessions_per_worker": {
+      "http://10.42.1.40:8100": 0
+    },
+    "worker_failures": 0,
+    "job_retries": 0
+  }
+}

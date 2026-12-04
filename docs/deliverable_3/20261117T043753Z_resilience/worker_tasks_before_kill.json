@@ -1,0 +1,219 @@
+﻿{
+    "tasks":  [
+                  {
+                      "attachments":  [
+                                          {
+                                              "id":  "133ce297-bf50-42d7-a7f7-c82e2263fa11",
+                                              "type":  "ElasticNetworkInterface",
+                                              "status":  "ATTACHED",
+                                              "details":  [
+                                                              {
+                                                                  "name":  "subnetId",
+                                                                  "value":  "subnet-09f820205d0ec278f"
+                                                              },
+                                                              {
+                                                                  "name":  "networkInterfaceId",
+                                                                  "value":  "eni-077afbd51462b65ba"
+                                                              },
+                                                              {
+                                                                  "name":  "macAddress",
+                                                                  "value":  "06:ff:e9:74:3f:d9"
+                                                              },
+                                                              {
+                                                                  "name":  "privateDnsName",
+                                                                  "value":  "ip-10-42-2-80.us-east-2.compute.internal"
+                                                              },
+                                                              {
+                                                                  "name":  "privateIPv4Address",
+                                                                  "value":  "10.42.2.80"
+                                                              }
+                                                          ]
+                                          }
+                                      ],
+                      "attributes":  [
+                                         {
+                                             "name":  "ecs.cpu-architecture",
+                                             "value":  "x86_64"
+                                         }
+                                     ],
+                      "availabilityZone":  "us-east-2b",
+                      "clusterArn":  "arn:aws:ecs:us-east-2:570220874903:cluster/opendss-thesis-cluster",
+                      "connectivity":  "CONNECTED",
+                      "connectivityAt":  "2026-11-16T23:28:41.349000-05:00",
+                      "containers":  [
+                                         {
+                                             "containerArn":  "arn:aws:ecs:us-east-2:570220874903:container/opendss-thesis-cluster/a412705ff86341439e9589b260c605fa/fcd30158-375a-408b-b53e-7ffda513fee5",
+                                             "taskArn":  "arn:aws:ecs:us-east-2:570220874903:task/opendss-thesis-cluster/a412705ff86341439e9589b260c605fa",
+                                             "name":  "simulation-worker",
+                                             "image":  "570220874903.dkr.ecr.us-east-2.amazonaws.com/opendss-thesis-simulation-worker:c782c9e",
+                                             "imageDigest":  "sha256:69bfde4d113c82d2584733d02fbb17d0fcb6fb8141e965bef9798688bc96cd19",
+                                             "runtimeId":  "a412705ff86341439e9589b260c605fa-3832506155",
+                                             "lastStatus":  "RUNNING",
+                                             "networkBindings":  [
+
+                                                                 ],
+                                             "networkInterfaces":  [
+                                                                       {
+                                                                           "attachmentId":  "133ce297-bf50-42d7-a7f7-c82e2263fa11",
+                                                                           "privateIpv4Address":  "10.42.2.80"
+                                                                       }
+                                                                   ],
+                                             "healthStatus":  "HEALTHY",
+                                             "cpu":  "0"
+                                         }
+                                     ],
+                      "cpu":  "1024",
+                      "createdAt":  "2026-11-16T23:28:37.494000-05:00",
+                      "desiredStatus":  "RUNNING",
+                      "enableExecuteCommand":  false,
+                      "group":  "service:opendss-thesis-worker",
+                      "healthStatus":  "HEALTHY",
+                      "lastStatus":  "RUNNING",
+                      "launchType":  "FARGATE",
+                      "memory":  "2048",
+                      "overrides":  {
+                                        "containerOverrides":  [
+                                                                   {
+                                                                       "name":  "simulation-worker"
+                                                                   }
+                                                               ],
+                                        "inferenceAcceleratorOverrides":  [
+
+                                                                          ]
+                                    },
+                      "platformVersion":  "1.4.0",
+                      "platformFamily":  "Linux",
+                      "pullStartedAt":  "2026-11-16T23:28:48.735000-05:00",
+                      "pullStoppedAt":  "2026-11-16T23:28:56.942000-05:00",
+                      "startedAt":  "2026-11-16T23:29:09.989000-05:00",
+                      "startedBy":  "ecs-svc/2880462866036505490",
+                      "tags":  [
+
+                               ],
+                      "taskArn":  "arn:aws:ecs:us-east-2:570220874903:task/opendss-thesis-cluster/a412705ff86341439e9589b260c605fa",
+                      "taskDefinitionArn":  "arn:aws:ecs:us-east-2:570220874903:task-definition/opendss-thesis-simulation-worker:7",
+                      "version":  5,
+                      "ephemeralStorage":  {
+                                               "sizeInGiB":  20
+                                           },
+                      "fargateEphemeralStorage":  {
+                                                      "sizeInGiB":  20
+                                                  }
+                  },
+                  {
+                      "attachments":  [
+                                          {
+                                              "id":  "6018b426-5d73-4d7a-ae74-d568972bd2b5",
+                                              "type":  "ElasticNetworkInterface",
+                                              "status":  "ATTACHED",
+                                              "details":  [
+                                                              {
+                                                                  "name":  "subnetId",
+                                                                  "value":  "subnet-07aea6ae3dcc873f7"
+                                                              },
+                                                              {
+                                                                  "name":  "networkInterfaceId",
+                                                                  "value":  "eni-08b32bf17db979c81"
+                                                              },
+                                                              {
+                                                                  "name":  "macAddress",
+                                                                  "value":  "02:ff:e5:40:b4:07"
+                                                              },
+                                                              {
+                                                                  "name":  "privateDnsName",
+                                                                  "value":  "ip-10-42-1-210.us-east-2.compute.internal"
+                                                              },
+                                                              {
+                                                                  "name":  "privateIPv4Address",
+                                                                  "value":  "10.42.1.210"
+                                                              }
+                                                          ]
+                                          }
+                                      ],
+                      "attributes":  [
+                                         {
+                                             "name":  "ecs.cpu-architecture",
+                                             "value":  "x86_64"
+                                         }
+                                     ],
+                      "availabilityZone":  "us-east-2a",
+                      "clusterArn":  "arn:aws:ecs:us-east-2:570220874903:cluster/opendss-thesis-cluster",
+                      "connectivity":  "CONNECTED",
+                      "connectivityAt":  "2026-11-16T23:29:01.424000-05:00",
+                      "containers":  [
+                                         {
+                                             "containerArn":  "arn:aws:ecs:us-east-2:570220874903:container/opendss-thesis-cluster/b0ccc39c59d44ef59dfe72d7dd8ce807/78350097-ffad-4f21-ae07-43d3b39ca70b",
+                                             "taskArn":  "arn:aws:ecs:us-east-2:570220874903:task/opendss-thesis-cluster/b0ccc39c59d44ef59dfe72d7dd8ce807",
+                                             "name":  "simulation-worker",
+                                             "image":  "570220874903.dkr.ecr.us-east-2.amazonaws.com/opendss-thesis-simulation-worker:c782c9e",
+                                             "imageDigest":  "sha256:69bfde4d113c82d2584733d02fbb17d0fcb6fb8141e965bef9798688bc96cd19",
+                                             "runtimeId":  "b0ccc39c59d44ef59dfe72d7dd8ce807-3832506155",
+                                             "lastStatus":  "RUNNING",
+                                             "networkBindings":  [
+
+                                                                 ],
+                                             "networkInterfaces":  [
+                                                                       {
+                                                                           "attachmentId":  "6018b426-5d73-4d7a-ae74-d568972bd2b5",
+                                                                           "privateIpv4Address":  "10.42.1.210"
+                                                                       }
+                                                                   ],
+                                             "healthStatus":  "HEALTHY",
+                                             "cpu":  "0"
+                                         }
+                                     ],
+                      "cpu":  "1024",
+                      "createdAt":  "2026-11-16T23:28:58.666000-05:00",
+                      "desiredStatus":  "RUNNING",
+                      "enableExecuteCommand":  false,
+                      "group":  "service:opendss-thesis-worker",
+                      "healthStatus":  "HEALTHY",
+                      "lastStatus":  "RUNNING",
+                      "launchType":  "FARGATE",
+                      "memory":  "2048",
+                      "overrides":  {
+                                        "containerOverrides":  [
+                                                                   {
+                                                                       "name":  "simulation-worker"
+                                                                   }
+                                                               ],
+                                        "inferenceAcceleratorOverrides":  [
+
+                                                                          ]
+                                    },
+                      "platformVersion":  "1.4.0",
+                      "platformFamily":  "Linux",
+                      "pullStartedAt":  "2026-11-16T23:29:08.888000-05:00",
+                      "pullStoppedAt":  "2026-11-16T23:29:16.716000-05:00",
+                      "startedAt":  "2026-11-16T23:29:29.633000-05:00",
+                      "startedBy":  "ecs-svc/2880462866036505490",
+                      "tags":  [
+
+                               ],
+                      "taskArn":  "arn:aws:ecs:us-east-2:570220874903:task/opendss-thesis-cluster/b0ccc39c59d44ef59dfe72d7dd8ce807",
+                      "taskDefinitionArn":  "arn:aws:ecs:us-east-2:570220874903:task-definition/opendss-thesis-simulation-worker:7",
+                      "version":  4,
+                      "ephemeralStorage":  {
+                                               "sizeInGiB":  20
+                                           },
+                      "fargateEphemeralStorage":  {
+                                                      "sizeInGiB":  20
+                                                  }
+                  }
+              ],
+    "worker_ip":  "10.42.1.210",
+    "mappings":  [
+                     {
+                         "task_arn":  "arn:aws:ecs:us-east-2:570220874903:task/opendss-thesis-cluster/a412705ff86341439e9589b260c605fa",
+                         "private_ipv4":  "10.42.2.80",
+                         "last_status":  "RUNNING",
+                         "desired_status":  "RUNNING"
+                     },
+                     {
+                         "task_arn":  "arn:aws:ecs:us-east-2:570220874903:task/opendss-thesis-cluster/b0ccc39c59d44ef59dfe72d7dd8ce807",
+                         "private_ipv4":  "10.42.1.210",
+                         "last_status":  "RUNNING",
+                         "desired_status":  "RUNNING"
+                     }
+                 ]
+}

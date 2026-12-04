@@ -1,0 +1,90 @@
+{
+  "timestamp": 1794890960.2861161,
+  "started_at": 1794889739.019365,
+  "process": {
+    "pid": 1,
+    "rss_mb": 67.93,
+    "cpu_percent": 0.0,
+    "threads": 7
+  },
+  "sessions": {
+    "active": 1,
+    "running": 0,
+    "completed": 0,
+    "error": 0,
+    "worker_count": 3,
+    "healthy_workers": 2,
+    "unhealthy_workers": 1,
+    "sessions_per_worker": {
+      "http://10.42.1.22:8100": 0,
+      "http://10.42.2.30:8100": 0,
+      "http://10.42.2.80:8100": 1
+    },
+    "worker_failures": 1,
+    "job_retries": 1
+  },
+  "rest": {
+    "session_create_ms": {
+      "count": 2,
+      "mean": 58.6,
+      "min": 41.45,
+      "p50": 58.6,
+      "p95": 74.035,
+      "p99": 75.407,
+      "max": 75.75
+    },
+    "qsts_request_ms": {
+      "count": 1,
+      "mean": 81567.658,
+      "min": 81567.658,
+      "p50": 81567.658,
+      "p95": 81567.658,
+      "p99": 81567.658,
+      "max": 81567.658
+    }
+  },
+  "snapshot": {
+    "solve_count": 0,
+    "solve": {
+      "count": 0,
+      "mean": 0.0,
+      "min": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+    }
+  },
+  "qsts": {
+    "runs": 1,
+    "total_steps": 1440,
+    "elapsed": {
+      "count": 1,
+      "mean": 51995.059,
+      "min": 51995.059,
+      "p50": 51995.059,
+      "p95": 51995.059,
+      "p99": 51995.059,
+      "max": 51995.059
+    },
+    "step": {
+      "count": 1440,
+      "mean": 0.232,
+      "min": 0.195,
+      "p50": 0.208,
+      "p95": 0.286,
+      "p99": 0.737,
+      "max": 1.206
+    }
+  },
+  "counters": {
+    "qsts_runs": 1,
+    "qsts_total_steps": 1440
+  },
+  "sample_count": {
+    "session_create_ms": 2,
+    "qsts_elapsed_ms": 1,
+    "qsts_step_ms": 1440,
+    "qsts_request_ms": 1
+  }
+}

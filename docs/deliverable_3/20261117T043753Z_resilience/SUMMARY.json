@@ -1,0 +1,8 @@
+{
+  "resilience_passed": true,
+  "observed_qsts_restart": true,
+  "initial_worker": "http://10.42.1.210:8100",
+  "stopped_task": "arn:aws:ecs:us-east-2:570220874903:task/opendss-thesis-cluster/b0ccc39c59d44ef59dfe72d7dd8ce807",
+  "security_passed": true,
+  "passed": true
+}

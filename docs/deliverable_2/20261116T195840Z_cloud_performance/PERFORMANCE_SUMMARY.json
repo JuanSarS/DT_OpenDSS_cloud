@@ -1,0 +1,43 @@
+{
+  "locust_5_users": {
+    "file": "F:\\U\\Maestria\\Monitoria\\Proyecto\\docs\\evidence\\deliverable_2\\20261116T195840Z_cloud_performance\\locust_5_stats.csv",
+    "request_count": 1861,
+    "failure_count": 0,
+    "rps": 10.493283659010176,
+    "mean_ms": 344.3179002686933,
+    "p50_ms": 170,
+    "p95_ms": 1100,
+    "p99_ms": 1600,
+    "max_ms": 2678.275799997209
+  },
+  "locust_10_users": {
+    "file": "F:\\U\\Maestria\\Monitoria\\Proyecto\\docs\\evidence\\deliverable_2\\20261116T195840Z_cloud_performance\\locust_10_stats.csv",
+    "request_count": 1889,
+    "failure_count": 1,
+    "rps": 10.525922859483687,
+    "mean_ms": 792.9876700899871,
+    "p50_ms": 320,
+    "p95_ms": 2500,
+    "p99_ms": 3200,
+    "max_ms": 4587.8206999987015
+  },
+  "cpu": {
+    "samples": 9,
+    "average_of_averages": 52.038,
+    "peak": 99.767
+  },
+  "memory": {
+    "samples": 9,
+    "average_of_averages": 31.519,
+    "peak": 83.398
+  },
+  "autoscaling": {
+    "samples": 32,
+    "desired_min": 1,
+    "desired_max": 4,
+    "running_min": 1,
+    "running_max": 3,
+    "scale_out_observed": true
+  },
+  "passed_load": false
+}

@@ -1,0 +1,14 @@
+﻿[
+    {
+        "task_arn":  "arn:aws:ecs:us-east-2:570220874903:task/opendss-thesis-cluster/a412705ff86341439e9589b260c605fa",
+        "private_ipv4":  "10.42.2.80",
+        "last_status":  "RUNNING",
+        "desired_status":  "RUNNING"
+    },
+    {
+        "task_arn":  "arn:aws:ecs:us-east-2:570220874903:task/opendss-thesis-cluster/b0ccc39c59d44ef59dfe72d7dd8ce807",
+        "private_ipv4":  "10.42.1.210",
+        "last_status":  "RUNNING",
+        "desired_status":  "RUNNING"
+    }
+]

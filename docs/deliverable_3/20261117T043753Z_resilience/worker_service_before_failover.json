@@ -1,0 +1,331 @@
+﻿{
+    "services": [
+        {
+            "serviceArn": "arn:aws:ecs:us-east-2:570220874903:service/opendss-thesis-cluster/opendss-thesis-worker",
+            "serviceName": "opendss-thesis-worker",
+            "clusterArn": "arn:aws:ecs:us-east-2:570220874903:cluster/opendss-thesis-cluster",
+            "loadBalancers": [],
+            "serviceRegistries": [
+                {
+                    "registryArn": "arn:aws:servicediscovery:us-east-2:570220874903:service/srv-kk6qsqqrsw2vav77"
+                }
+            ],
+            "status": "ACTIVE",
+            "desiredCount": 3,
+            "runningCount": 3,
+            "pendingCount": 0,
+            "launchType": "FARGATE",
+            "platformVersion": "LATEST",
+            "platformFamily": "Linux",
+            "taskDefinition": "arn:aws:ecs:us-east-2:570220874903:task-definition/opendss-thesis-simulation-worker:7",
+            "deploymentConfiguration": {
+                "deploymentCircuitBreaker": {
+                    "enable": false,
+                    "rollback": false,
+                    "resetOnHealthyTask": true,
+                    "thresholdConfiguration": {
+                        "type": "BOUNDED_PERCENT",
+                        "value": 50
+                    }
+                },
+                "maximumPercent": 200,
+                "minimumHealthyPercent": 50,
+                "strategy": "ROLLING",
+                "bakeTimeInMinutes": 0
+            },
+            "deployments": [
+                {
+                    "id": "ecs-svc/2880462866036505490",
+                    "status": "PRIMARY",
+                    "taskDefinition": "arn:aws:ecs:us-east-2:570220874903:task-definition/opendss-thesis-simulation-worker:7",
+                    "desiredCount": 3,
+                    "pendingCount": 0,
+                    "runningCount": 3,
+                    "failedTasks": 0,
+                    "createdAt": "2026-11-16T23:28:22.801000-05:00",
+                    "updatedAt": "2026-11-16T23:31:53.216000-05:00",
+                    "launchType": "FARGATE",
+                    "platformVersion": "1.4.0",
+                    "platformFamily": "Linux",
+                    "networkConfiguration": {
+                        "awsvpcConfiguration": {
+                            "subnets": [
+                                "subnet-09f820205d0ec278f",
+                                "subnet-07aea6ae3dcc873f7"
+                            ],
+                            "securityGroups": [
+                                "sg-074871110f1918360"
+                            ],
+                            "assignPublicIp": "ENABLED"
+                        }
+                    },
+                    "rolloutState": "COMPLETED",
+                    "rolloutStateReason": "ECS deployment ecs-svc/2880462866036505490 completed."
+                }
+            ],
+            "roleArn": "arn:aws:iam::570220874903:role/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS",
+            "events": [
+                {
+                    "id": "77e3d4ec-aaf8-46aa-9799-b100e08c2c48",
+                    "createdAt": "2026-11-16T23:31:53.277000-05:00",
+                    "message": "(service opendss-thesis-worker) has reached a steady state."
+                },
+                {
+                    "id": "1f3b14e8-d547-4f01-8ab6-51f84d6fbd80",
+                    "createdAt": "2026-11-16T23:31:53.276000-05:00",
+                    "message": "(service opendss-thesis-worker) (deployment ecs-svc/2880462866036505490) deployment completed."
+                },
+                {
+                    "id": "7770576c-6e2c-46ea-ad7c-25366c33fd8b",
+                    "createdAt": "2026-11-16T23:30:09.281000-05:00",
+                    "message": "(service opendss-thesis-worker) has stopped 1 running tasks: (task 81d3e92f17754f69bdd0eb9932a713e2)."
+                },
+                {
+                    "id": "f83fdf47-f8a1-4e22-85ef-768dfe64a386",
+                    "createdAt": "2026-11-16T23:29:49.322000-05:00",
+                    "message": "(service opendss-thesis-worker) has stopped 1 running tasks: (task d0a2bb6a38044e759ef9db8f956cb644)."
+                },
+                {
+                    "id": "d26fb73a-9e00-47b9-9c14-b51875e358c2",
+                    "createdAt": "2026-11-16T23:28:58.721000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 2 tasks: (task b0ccc39c59d44ef59dfe72d7dd8ce807) (task f304a7548c9c4329bddba4f17ac14377)."
+                },
+                {
+                    "id": "31c3e2cd-716a-47dc-ac09-a081fabb5778",
+                    "createdAt": "2026-11-16T23:28:37.530000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 1 tasks: (task a412705ff86341439e9589b260c605fa)."
+                },
+                {
+                    "id": "88aaa108-0a99-45b1-a791-2148187faceb",
+                    "createdAt": "2026-11-16T23:28:37.062000-05:00",
+                    "message": "(service opendss-thesis-worker) has stopped 1 running tasks: (task 5eec8a5c20ea4d8ba2f6edb38494ba37)."
+                },
+                {
+                    "id": "8d5be8b8-e80b-4fea-9d68-ab83161c21cc",
+                    "createdAt": "2026-11-16T22:24:29.760000-05:00",
+                    "message": "(service opendss-thesis-worker) has reached a steady state."
+                },
+                {
+                    "id": "26f35e9b-a395-4a5f-bab1-0aab34468eea",
+                    "createdAt": "2026-11-16T22:22:19.499000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 1 tasks: (task 81d3e92f17754f69bdd0eb9932a713e2)."
+                },
+                {
+                    "id": "de009823-71e5-4464-b149-22db0413e73c",
+                    "createdAt": "2026-11-16T21:48:02.940000-05:00",
+                    "message": "(service opendss-thesis-worker) has reached a steady state."
+                },
+                {
+                    "id": "a88c73f1-e053-447f-a5bf-0cc0cc9ce224",
+                    "createdAt": "2026-11-16T21:48:02.939000-05:00",
+                    "message": "(service opendss-thesis-worker) (deployment ecs-svc/9357543250135009038) deployment completed."
+                },
+                {
+                    "id": "6fb4d725-670e-471f-9ea3-ce033aa5e681",
+                    "createdAt": "2026-11-16T21:46:08.886000-05:00",
+                    "message": "(service opendss-thesis-worker) has stopped 1 running tasks: (task 7a8c0ec8df9e4167b22ee2394089e55b)."
+                },
+                {
+                    "id": "04e169d8-1d7b-4469-9b07-0f5d92136b39",
+                    "createdAt": "2026-11-16T21:45:47.813000-05:00",
+                    "message": "(service opendss-thesis-worker) has stopped 1 running tasks: (task 9c39a3df0bbf4b4bbb54d3e3310cac45)."
+                },
+                {
+                    "id": "4cc5cc8e-7c23-4aa2-a2e8-c2807b89348b",
+                    "createdAt": "2026-11-16T21:44:57.323000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 2 tasks: (task 5e965c4ed77e43d48640440d2ed3b067) (task 5eec8a5c20ea4d8ba2f6edb38494ba37)."
+                },
+                {
+                    "id": "dd40334b-7273-44ca-a70e-5f3f8bee6db7",
+                    "createdAt": "2026-11-16T21:44:36.175000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 1 tasks: (task d0a2bb6a38044e759ef9db8f956cb644)."
+                },
+                {
+                    "id": "706a1415-7f31-4da5-a808-f2297bda56c1",
+                    "createdAt": "2026-11-16T21:44:35.758000-05:00",
+                    "message": "(service opendss-thesis-worker) has stopped 1 running tasks: (task e258efc0cad84a918b515709b911b895)."
+                },
+                {
+                    "id": "2603125b-c802-4e5b-aae4-59c21eea34c7",
+                    "createdAt": "2026-11-16T20:04:17.069000-05:00",
+                    "message": "(service opendss-thesis-worker) has reached a steady state."
+                },
+                {
+                    "id": "60567903-894a-49f1-a2f0-ac54af95bc77",
+                    "createdAt": "2026-11-16T20:02:28.766000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 1 tasks: (task 9c39a3df0bbf4b4bbb54d3e3310cac45)."
+                },
+                {
+                    "id": "1c3048f9-3c58-4d5a-a478-46dda6bc9c29",
+                    "createdAt": "2026-11-16T20:00:24.148000-05:00",
+                    "message": "(service opendss-thesis-worker) has reached a steady state."
+                },
+                {
+                    "id": "fb0bbf5c-576a-4cc9-94bb-167b54fdcdf7",
+                    "createdAt": "2026-11-16T20:00:24.147000-05:00",
+                    "message": "(service opendss-thesis-worker) (deployment ecs-svc/1325496452879405531) deployment completed."
+                },
+                {
+                    "id": "0a39a875-d3bf-4d05-87cf-b6a1b4a42477",
+                    "createdAt": "2026-11-16T19:58:12.973000-05:00",
+                    "message": "(service opendss-thesis-worker) has stopped 1 running tasks: (task 821acf7c558842feb20e366855b02494)."
+                },
+                {
+                    "id": "b8192b8d-7f38-49b9-ad58-e40d9a6c7941",
+                    "createdAt": "2026-11-16T19:57:51.758000-05:00",
+                    "message": "(service opendss-thesis-worker) has stopped 1 running tasks: (task a7a022f6e0514fa0b7790c82425dbf7a)."
+                },
+                {
+                    "id": "7b40c36e-1f5f-40ce-987e-73995d197323",
+                    "createdAt": "2026-11-16T19:56:59.777000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 2 tasks: (task 02c6098af2564a298e19f461253e85f6) (task e258efc0cad84a918b515709b911b895)."
+                },
+                {
+                    "id": "08f448f6-8b4c-429f-b509-99fc7d8edce2",
+                    "createdAt": "2026-11-16T19:56:40.247000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 1 tasks: (task 7a8c0ec8df9e4167b22ee2394089e55b)."
+                },
+                {
+                    "id": "b0f964c8-5634-4aee-955d-80ba8b44dd89",
+                    "createdAt": "2026-11-16T19:56:39.737000-05:00",
+                    "message": "(service opendss-thesis-worker) has stopped 1 running tasks: (task d021f83d07f54ddeb68f0657b43ba0fe)."
+                },
+                {
+                    "id": "c00ff136-3a43-4e5a-a709-70d633160ce8",
+                    "createdAt": "2026-11-16T16:03:13.869000-05:00",
+                    "message": "(service opendss-thesis-worker) has reached a steady state."
+                },
+                {
+                    "id": "9ead54f0-c5c0-41b6-9932-367b7727ba37",
+                    "createdAt": "2026-11-16T16:01:34.390000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 1 tasks: (task a7a022f6e0514fa0b7790c82425dbf7a)."
+                },
+                {
+                    "id": "5e00c500-cc4a-4939-babf-bbcf5463390c",
+                    "createdAt": "2026-11-16T15:21:22.081000-05:00",
+                    "message": "(service opendss-thesis-worker) has reached a steady state."
+                },
+                {
+                    "id": "054d678b-5d96-47d1-b4cc-2c09c0e7f22b",
+                    "createdAt": "2026-11-16T15:21:22.080000-05:00",
+                    "message": "(service opendss-thesis-worker) (deployment ecs-svc/9533460884928522410) deployment completed."
+                },
+                {
+                    "id": "4e76338b-0872-4935-9f90-d4daf57540f7",
+                    "createdAt": "2026-11-16T15:19:37.441000-05:00",
+                    "message": "(service opendss-thesis-worker) has stopped 1 running tasks: (task d69ad8eac4a148a5897e390e12c231de)."
+                },
+                {
+                    "id": "8b801b91-bb7d-4b1e-a629-73b0ca43fc0a",
+                    "createdAt": "2026-11-16T15:19:06.720000-05:00",
+                    "message": "(service opendss-thesis-worker) has stopped 1 running tasks: (task 63132e7c457248bdb55c6abf9887f6cf)."
+                },
+                {
+                    "id": "484c4f6c-7f8f-4450-af75-c2efcef3db6f",
+                    "createdAt": "2026-11-16T15:18:26.730000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 2 tasks: (task 1c212427cf0b4326b54e402a38a831fe) (task 821acf7c558842feb20e366855b02494)."
+                },
+                {
+                    "id": "be50848f-5275-4c75-8fa5-17b396d520c4",
+                    "createdAt": "2026-11-16T15:17:55.500000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 1 tasks: (task d021f83d07f54ddeb68f0657b43ba0fe)."
+                },
+                {
+                    "id": "252fc35d-41a4-46cf-a157-b863ba374f41",
+                    "createdAt": "2026-11-16T15:17:12.541000-05:00",
+                    "message": "(service opendss-thesis-worker) has stopped 1 running tasks: (task 368220b323a44f9db7c07792ced86db4)."
+                },
+                {
+                    "id": "e9abe124-9c0d-414c-9008-3e3c3bd091de",
+                    "createdAt": "2026-11-16T15:17:03.521000-05:00",
+                    "message": "(service opendss-thesis-worker) has stopped 3 running tasks: (task c5d79e6adaf84d60963a20a875af17ad) (task 7c33496ce45f41bd8110f96c5f2a4eb6) (task 93d534129edb460484746bc89d09850d)."
+                },
+                {
+                    "id": "1980e28d-4acb-4f35-97dd-d2a8921851be",
+                    "createdAt": "2026-11-16T15:15:24.978000-05:00",
+                    "message": "(service opendss-thesis-worker) has reached a steady state."
+                },
+                {
+                    "id": "3d4fc18e-29a5-409b-8563-574d8ef3f4f8",
+                    "createdAt": "2026-11-16T15:13:46.538000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 2 tasks: (task 368220b323a44f9db7c07792ced86db4) (task 93d534129edb460484746bc89d09850d)."
+                },
+                {
+                    "id": "55631f12-4a94-4940-b563-2efcf5911b88",
+                    "createdAt": "2026-11-16T15:13:30.669000-05:00",
+                    "message": "(service opendss-thesis-worker) has reached a steady state."
+                },
+                {
+                    "id": "aec53af6-020c-4db5-a13f-c20e28c5a307",
+                    "createdAt": "2026-11-16T15:11:41.897000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 3 tasks: (task 63132e7c457248bdb55c6abf9887f6cf) (task 7c33496ce45f41bd8110f96c5f2a4eb6) (task c5d79e6adaf84d60963a20a875af17ad)."
+                },
+                {
+                    "id": "63d86201-4d44-4e56-ac5c-2d7f51ad5d22",
+                    "createdAt": "2026-11-16T14:55:34.604000-05:00",
+                    "message": "(service opendss-thesis-worker) has reached a steady state."
+                },
+                {
+                    "id": "3ed2db6d-b823-4c84-89dc-2c45e8651b71",
+                    "createdAt": "2026-11-16T14:55:24.631000-05:00",
+                    "message": "(service opendss-thesis-worker) has stopped 2 running tasks: (task ea815fa0cc52491e8715bc333f0d7b59) (task 2024b497e8104c49a4ea92c4e033ab5c)."
+                },
+                {
+                    "id": "40280291-5b47-482a-8a0b-572591764e1c",
+                    "createdAt": "2026-11-16T14:50:42.623000-05:00",
+                    "message": "(service opendss-thesis-worker) has reached a steady state."
+                },
+                {
+                    "id": "eb5064cc-6257-4842-a6f4-2b4804115cc8",
+                    "createdAt": "2026-11-16T14:50:42.622000-05:00",
+                    "message": "(service opendss-thesis-worker) (deployment ecs-svc/6466597053044602684) deployment completed."
+                },
+                {
+                    "id": "88fd8200-fabc-4463-8f59-a4c4cce85806",
+                    "createdAt": "2026-11-16T14:49:01.225000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 2 tasks: (task d69ad8eac4a148a5897e390e12c231de) (task ea815fa0cc52491e8715bc333f0d7b59)."
+                },
+                {
+                    "id": "e87660a9-1885-42ef-a154-613ba1ed9a62",
+                    "createdAt": "2026-11-16T14:48:40.410000-05:00",
+                    "message": "(service opendss-thesis-worker) has started 1 tasks: (task 2024b497e8104c49a4ea92c4e033ab5c)."
+                }
+            ],
+            "createdAt": "2026-11-16T14:48:28.711000-05:00",
+            "currentServiceRevisions": [
+                {
+                    "arn": "arn:aws:ecs:us-east-2:570220874903:service-revision/opendss-thesis-cluster/opendss-thesis-worker/2880462866036505490",
+                    "requestedTaskCount": 3,
+                    "runningTaskCount": 3,
+                    "pendingTaskCount": 0
+                }
+            ],
+            "placementConstraints": [],
+            "placementStrategy": [],
+            "networkConfiguration": {
+                "awsvpcConfiguration": {
+                    "subnets": [
+                        "subnet-09f820205d0ec278f",
+                        "subnet-07aea6ae3dcc873f7"
+                    ],
+                    "securityGroups": [
+                        "sg-074871110f1918360"
+                    ],
+                    "assignPublicIp": "ENABLED"
+                }
+            },
+            "healthCheckGracePeriodSeconds": 0,
+            "schedulingStrategy": "REPLICA",
+            "deploymentController": {
+                "type": "ECS"
+            },
+            "createdBy": "arn:aws:iam::570220874903:user/opendss-deployer",
+            "enableECSManagedTags": false,
+            "propagateTags": "NONE",
+            "enableExecuteCommand": false,
+            "availabilityZoneRebalancing": "ENABLED",
+            "resourceManagementType": "CUSTOMER"
+        }
+    ],
+    "failures": []
+}

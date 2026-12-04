@@ -1,0 +1,11 @@
+﻿{
+    "stopped_task":  "arn:aws:ecs:us-east-2:570220874903:task/opendss-thesis-cluster/b0ccc39c59d44ef59dfe72d7dd8ce807",
+    "worker_service":  "opendss-thesis-worker",
+    "base_url":  "https://d27cgshf0jdltd.cloudfront.net",
+    "result":  "PASS",
+    "timestamp_utc":  "20261117T043753Z",
+    "cluster":  "opendss-thesis-cluster",
+    "initial_worker_ip":  "10.42.1.210",
+    "initial_running_workers":  3,
+    "initial_desired_workers":  3
+}

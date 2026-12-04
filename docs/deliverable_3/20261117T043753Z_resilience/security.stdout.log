@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "tests": [
+    {
+      "test": "REST sin token",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "test": "token invalido",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "test": "aislamiento detail user2->user1",
+      "expected": 403,
+      "actual": 403
+    },
+    {
+      "test": "aislamiento solve user2->user1",
+      "expected": 403,
+      "actual": 403
+    },
+    {
+      "test": "viewer puede ver",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "test": "viewer no controla",
+      "expected": 403,
+      "actual": 403
+    },
+    {
+      "test": "metrics admin",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "test": "tercer job concurrente",
+      "expected": 429,
+      "actual": 429
+    },
+    {
+      "test": "cleanup owner session",
+      "expected": 204,
+      "actual": 204
+    },
+    {
+      "test": "cleanup admission 71cb9999-581d-421b-acf4-b593eb8790ac",
+      "expected": 204,
+      "actual": 204
+    },
+    {
+      "test": "cleanup admission 3d10995e-997d-435a-a243-29b30dffd2cb",
+      "expected": 204,
+      "actual": 204
+    },
+    {
+      "test": "cleanup admission 88e6ce5d-d1ae-4dbf-b8e7-b0aa88e5d7e0",
+      "expected": 204,
+      "actual": 204
+    },
+    {
+      "test": "rate limit produce 429",
+      "expected": 429,
+      "actual": 429,
+      "counts": {
+        "401": 97,
+        "429": 43
+      }
+    },
+    {
+      "test": "health bajo rate limit",
+      "expected": 200,
+      "actual": 200
+    }
+  ]
+}
+Evidence: F:\U\Maestria\Monitoria\Proyecto\docs\evidence\deliverable_3\20261117T043753Z_resilience\20261117T044914Z_security

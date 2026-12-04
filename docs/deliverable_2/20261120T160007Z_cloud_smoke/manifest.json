@@ -1,0 +1,9 @@
+﻿{
+    "timestamp_utc":  "20261120T160007Z",
+    "base_url":  "https://d2x4fpalgos2uk.cloudfront.net",
+    "username":  "admin",
+    "cluster":  "opendss-thesis-cluster",
+    "api_service":  "opendss-thesis-api",
+    "worker_service":  "opendss-thesis-worker",
+    "result":  "PASS"
+}
