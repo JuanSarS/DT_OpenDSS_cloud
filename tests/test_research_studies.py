@@ -206,6 +206,14 @@ def test_research_api_worker_pool_and_authorization(lab):  # noqa: F811
         json=spec.model_dump(mode="json"),
     )
     assert start.status_code == 202, start.text
+    duplicate = client.post(
+        base + "/reliability/scenarios", headers=users["owner"], json=spec.model_dump(mode="json")
+    )
+    assert duplicate.json()["job_id"] == start.json()["job_id"]
+    changed = {**spec.model_dump(mode="json"), "scenario": "changed_command"}
+    assert client.post(
+        base + "/reliability/scenarios", headers=users["owner"], json=changed
+    ).status_code == 409
     jid = start.json()["job_id"]
     until = time.monotonic() + 30
     while time.monotonic() < until:

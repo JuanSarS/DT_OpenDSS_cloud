@@ -107,3 +107,5 @@ Contrato aditivo: [ENGINE_RESEARCH_V1.md](../research/ENGINE_RESEARCH_V1.md).
 Preflight, estado Storage, escenarios asíncronos, progreso/cancelación, series
 paginadas y exposición/confiabilidad por activo conservan autorización y afinidad
 al worker. Incluye separación entre ventana temporal y evaluación anual.
+
+Revisión 2026-12-03: un context_conflict confirmado por el worker conserva HTTP 409 en ejecución pool; no se transforma en pérdida de contexto/503. Igual command_id e igual payload conserva idempotencia. Regresión local/pool en tests/test_research_studies.py y docs/validation/MANUAL_REVIEW_20261203.md.

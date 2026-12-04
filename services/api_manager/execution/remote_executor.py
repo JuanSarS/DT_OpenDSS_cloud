@@ -4,13 +4,24 @@ import json
 
 import httpx
 
-from packages.common.custom_model_paths import CUSTOM_TOPOLOGY, STAGED_CUSTOM_TOPOLOGY, CustomModelError
+from packages.common.custom_model_paths import (
+    CUSTOM_TOPOLOGY,
+    STAGED_CUSTOM_TOPOLOGY,
+    CustomModelError,
+)
 from packages.common.secrets import read_secret
 from packages.contracts.errors import (
-    InteractiveContextLost, InteractiveExecutionError, SimulationError, SwitchNotFoundError,
+    InteractiveConflict,
+    InteractiveContextLost,
+    InteractiveExecutionError,
+    SimulationError,
+    SwitchNotFoundError,
 )
-from packages.contracts.interactive import WorkerInteractiveCommand, WorkerInteractiveReply
 from packages.contracts.execution import ExecutorSessionInfo, ProgressHandler
+from packages.contracts.interactive import (
+    WorkerInteractiveCommand,
+    WorkerInteractiveReply,
+)
 from packages.contracts.jobs import JobStatus, SimulationJob
 from packages.contracts.progress import SimulationProgress
 from packages.contracts.results import SimulationResult
@@ -165,6 +176,9 @@ class RemoteSimulationExecutor:
             raise InteractiveContextLost("El worker no confirmó el comando interactivo.") from exc
         detail = payload.get("detail") if isinstance(payload, dict) else None
         code = detail.get("code") if isinstance(detail, dict) else None
+        if code == "context_conflict":
+            # A confirmed rejection does not mean that the pinned worker was lost.
+            raise InteractiveConflict("El comando entra en conflicto con el contexto del worker.")
         if code == "switch_not_found":
             raise SwitchNotFoundError("El elemento no es un interruptor controlable.")
         if code == "execution_failed":
