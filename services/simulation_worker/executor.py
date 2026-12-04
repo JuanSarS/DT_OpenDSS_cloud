@@ -33,11 +33,11 @@ from packages.contracts.interactive import (
 from packages.contracts.jobs import JobStatus, SimulationJob
 from packages.contracts.models import ModelSummary
 from packages.contracts.progress import SimulationProgress
+from packages.contracts.research import ResearchQuery
 from packages.contracts.results import SimulationResult
 from packages.simulation_core.custom_dss import custom_model_commands
 from packages.simulation_core.engine import OpenDSSContextEngine, QSTSSequence
 from packages.simulation_core.reliability import evaluate_reliability
-from packages.contracts.research import ResearchQuery
 from packages.simulation_core.research import ResearchJobs
 from services.simulation_worker.settings import worker_settings
 from services.simulation_worker.topology_resolver import (

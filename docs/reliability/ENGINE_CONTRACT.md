@@ -99,3 +99,11 @@ No se agregan medidores. Si faltan las comprobaciones mínimas se devuelve `MISS
 ```
 
 `kw` positivo descarga y negativo carga. Respuesta: `status` (`APPLIED`, `MISSING_DEVICE` o `NOT_SUPPORTED`), `requested_kw`, `observed_kw`, `soc_percent`, `state`, `converged` y `message`. El `command_id` repetido con el mismo contenido devuelve la respuesta previa; si cambia, o el paso está obsoleto, devuelve 409. La potencia observada es simulada y puede diferir de la solicitada.
+
+
+## Estudios multirrecurso y anuales research/v1
+
+Contrato aditivo: [ENGINE_RESEARCH_V1.md](../research/ENGINE_RESEARCH_V1.md).
+Preflight, estado Storage, escenarios asíncronos, progreso/cancelación, series
+paginadas y exposición/confiabilidad por activo conservan autorización y afinidad
+al worker. Incluye separación entre ventana temporal y evaluación anual.

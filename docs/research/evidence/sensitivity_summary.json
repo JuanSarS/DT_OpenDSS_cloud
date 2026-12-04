@@ -1,0 +1,1271 @@
+[
+  {
+    "scenario": "uncontrolled",
+    "policy": "minimum",
+    "validity": "ASSUMED_EQ4_SENSITIVITY_NOT_CALIBRATED",
+    "hours": 8760.0,
+    "transformer_thermal_ageing": "THERMAL_AGEING_NOT_EVALUATED",
+    "native_reliability": {
+      "status": "ZONE_ONLY",
+      "source": "DSS compiled explicit properties (AltDSS Obj_ToJSON)",
+      "horizon": "annual",
+      "assume_restoration": false,
+      "zone": {
+        "meter": "research",
+        "customers": 15,
+        "saidi_hours_per_customer_year": 0.4809099078844957,
+        "saifi_interruptions_per_customer_year": 0.15830330262816525
+      },
+      "zones": [
+        {
+          "meter": "research",
+          "customers": 15,
+          "saidi_hours_per_customer_year": 0.4809099078844957,
+          "saifi_interruptions_per_customer_year": 0.15830330262816525
+        }
+      ],
+      "reason": null,
+      "missing": [],
+      "parameters": [
+        {
+          "element": "Line.650632",
+          "fault_rate": 1.8939520632264425e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632670",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.670671",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671680",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632633",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632645",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.645646",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.692675",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671684",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684611",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684652",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671692",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Transformer.sub",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.xfm1",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.research_reg",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        }
+      ],
+      "provenance": "caller_supplied_override",
+      "model_fingerprint": null,
+      "fingerprint_scope": null,
+      "engine_version": null,
+      "transformer_thermal_ageing": "NOT_EVALUATED"
+    }
+  },
+  {
+    "scenario": "uncontrolled",
+    "policy": "midpoint",
+    "validity": "ASSUMED_EQ4_SENSITIVITY_NOT_CALIBRATED",
+    "hours": 8760.0,
+    "transformer_thermal_ageing": "THERMAL_AGEING_NOT_EVALUATED",
+    "native_reliability": {
+      "status": "ZONE_ONLY",
+      "source": "DSS compiled explicit properties (AltDSS Obj_ToJSON)",
+      "horizon": "annual",
+      "assume_restoration": false,
+      "zone": {
+        "meter": "research",
+        "customers": 15,
+        "saidi_hours_per_customer_year": 0.48091028894899346,
+        "saifi_interruptions_per_customer_year": 0.15830342964966443
+      },
+      "zones": [
+        {
+          "meter": "research",
+          "customers": 15,
+          "saidi_hours_per_customer_year": 0.48091028894899346,
+          "saifi_interruptions_per_customer_year": 0.15830342964966443
+        }
+      ],
+      "reason": null,
+      "missing": [],
+      "parameters": [
+        {
+          "element": "Line.650632",
+          "fault_rate": 1.8939584143014046e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632670",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.670671",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671680",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632633",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632645",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.645646",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.692675",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671684",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684611",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684652",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671692",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Transformer.sub",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.xfm1",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.research_reg",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        }
+      ],
+      "provenance": "caller_supplied_override",
+      "model_fingerprint": null,
+      "fingerprint_scope": null,
+      "engine_version": null,
+      "transformer_thermal_ageing": "NOT_EVALUATED"
+    }
+  },
+  {
+    "scenario": "uncontrolled",
+    "policy": "maximum",
+    "validity": "ASSUMED_EQ4_SENSITIVITY_NOT_CALIBRATED",
+    "hours": 8760.0,
+    "transformer_thermal_ageing": "THERMAL_AGEING_NOT_EVALUATED",
+    "native_reliability": {
+      "status": "ZONE_ONLY",
+      "source": "DSS compiled explicit properties (AltDSS Obj_ToJSON)",
+      "horizon": "annual",
+      "assume_restoration": false,
+      "zone": {
+        "meter": "research",
+        "customers": 15,
+        "saidi_hours_per_customer_year": 0.48091067001349097,
+        "saifi_interruptions_per_customer_year": 0.15830355667116364
+      },
+      "zones": [
+        {
+          "meter": "research",
+          "customers": 15,
+          "saidi_hours_per_customer_year": 0.48091067001349097,
+          "saifi_interruptions_per_customer_year": 0.15830355667116364
+        }
+      ],
+      "reason": null,
+      "missing": [],
+      "parameters": [
+        {
+          "element": "Line.650632",
+          "fault_rate": 1.8939647653763664e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632670",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.670671",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671680",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632633",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632645",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.645646",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.692675",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671684",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684611",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684652",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671692",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Transformer.sub",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.xfm1",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.research_reg",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        }
+      ],
+      "provenance": "caller_supplied_override",
+      "model_fingerprint": null,
+      "fingerprint_scope": null,
+      "engine_version": null,
+      "transformer_thermal_ageing": "NOT_EVALUATED"
+    }
+  },
+  {
+    "scenario": "distributed",
+    "policy": "minimum",
+    "validity": "ASSUMED_EQ4_SENSITIVITY_NOT_CALIBRATED",
+    "hours": 8760.0,
+    "transformer_thermal_ageing": "THERMAL_AGEING_NOT_EVALUATED",
+    "native_reliability": {
+      "status": "ZONE_ONLY",
+      "source": "DSS compiled explicit properties (AltDSS Obj_ToJSON)",
+      "horizon": "annual",
+      "assume_restoration": false,
+      "zone": {
+        "meter": "research",
+        "customers": 15,
+        "saidi_hours_per_customer_year": 0.48090991798982985,
+        "saifi_interruptions_per_customer_year": 0.15830330599660994
+      },
+      "zones": [
+        {
+          "meter": "research",
+          "customers": 15,
+          "saidi_hours_per_customer_year": 0.48090991798982985,
+          "saifi_interruptions_per_customer_year": 0.15830330599660994
+        }
+      ],
+      "reason": null,
+      "missing": [],
+      "parameters": [
+        {
+          "element": "Line.650632",
+          "fault_rate": 1.8939522316486787e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632670",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.670671",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671680",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632633",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632645",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.645646",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.692675",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671684",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684611",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684652",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671692",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Transformer.sub",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.xfm1",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.research_reg",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        }
+      ],
+      "provenance": "caller_supplied_override",
+      "model_fingerprint": null,
+      "fingerprint_scope": null,
+      "engine_version": null,
+      "transformer_thermal_ageing": "NOT_EVALUATED"
+    }
+  },
+  {
+    "scenario": "distributed",
+    "policy": "midpoint",
+    "validity": "ASSUMED_EQ4_SENSITIVITY_NOT_CALIBRATED",
+    "hours": 8760.0,
+    "transformer_thermal_ageing": "THERMAL_AGEING_NOT_EVALUATED",
+    "native_reliability": {
+      "status": "ZONE_ONLY",
+      "source": "DSS compiled explicit properties (AltDSS Obj_ToJSON)",
+      "horizon": "annual",
+      "assume_restoration": false,
+      "zone": {
+        "meter": "research",
+        "customers": 15,
+        "saidi_hours_per_customer_year": 0.4809102764892069,
+        "saifi_interruptions_per_customer_year": 0.15830342549640236
+      },
+      "zones": [
+        {
+          "meter": "research",
+          "customers": 15,
+          "saidi_hours_per_customer_year": 0.4809102764892069,
+          "saifi_interruptions_per_customer_year": 0.15830342549640236
+        }
+      ],
+      "reason": null,
+      "missing": [],
+      "parameters": [
+        {
+          "element": "Line.650632",
+          "fault_rate": 1.8939582066383007e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632670",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.670671",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671680",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632633",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632645",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.645646",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.692675",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671684",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684611",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684652",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671692",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Transformer.sub",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.xfm1",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.research_reg",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        }
+      ],
+      "provenance": "caller_supplied_override",
+      "model_fingerprint": null,
+      "fingerprint_scope": null,
+      "engine_version": null,
+      "transformer_thermal_ageing": "NOT_EVALUATED"
+    }
+  },
+  {
+    "scenario": "distributed",
+    "policy": "maximum",
+    "validity": "ASSUMED_EQ4_SENSITIVITY_NOT_CALIBRATED",
+    "hours": 8760.0,
+    "transformer_thermal_ageing": "THERMAL_AGEING_NOT_EVALUATED",
+    "native_reliability": {
+      "status": "ZONE_ONLY",
+      "source": "DSS compiled explicit properties (AltDSS Obj_ToJSON)",
+      "horizon": "annual",
+      "assume_restoration": false,
+      "zone": {
+        "meter": "research",
+        "customers": 15,
+        "saidi_hours_per_customer_year": 0.4809106349885844,
+        "saifi_interruptions_per_customer_year": 0.15830354499619487
+      },
+      "zones": [
+        {
+          "meter": "research",
+          "customers": 15,
+          "saidi_hours_per_customer_year": 0.4809106349885844,
+          "saifi_interruptions_per_customer_year": 0.15830354499619487
+        }
+      ],
+      "reason": null,
+      "missing": [],
+      "parameters": [
+        {
+          "element": "Line.650632",
+          "fault_rate": 1.893964181627923e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632670",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.670671",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671680",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632633",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632645",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.645646",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.692675",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671684",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684611",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684652",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671692",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Transformer.sub",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.xfm1",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.research_reg",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        }
+      ],
+      "provenance": "caller_supplied_override",
+      "model_fingerprint": null,
+      "fingerprint_scope": null,
+      "engine_version": null,
+      "transformer_thermal_ageing": "NOT_EVALUATED"
+    }
+  },
+  {
+    "scenario": "centralized",
+    "policy": "minimum",
+    "validity": "ASSUMED_EQ4_SENSITIVITY_NOT_CALIBRATED",
+    "hours": 8760.0,
+    "transformer_thermal_ageing": "THERMAL_AGEING_NOT_EVALUATED",
+    "native_reliability": {
+      "status": "ZONE_ONLY",
+      "source": "DSS compiled explicit properties (AltDSS Obj_ToJSON)",
+      "horizon": "annual",
+      "assume_restoration": false,
+      "zone": {
+        "meter": "research",
+        "customers": 15,
+        "saidi_hours_per_customer_year": 0.480909916614778,
+        "saifi_interruptions_per_customer_year": 0.15830330553825928
+      },
+      "zones": [
+        {
+          "meter": "research",
+          "customers": 15,
+          "saidi_hours_per_customer_year": 0.480909916614778,
+          "saifi_interruptions_per_customer_year": 0.15830330553825928
+        }
+      ],
+      "reason": null,
+      "missing": [],
+      "parameters": [
+        {
+          "element": "Line.650632",
+          "fault_rate": 1.8939522087311473e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632670",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.670671",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671680",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632633",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632645",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.645646",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.692675",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671684",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684611",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684652",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671692",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Transformer.sub",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.xfm1",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.research_reg",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        }
+      ],
+      "provenance": "caller_supplied_override",
+      "model_fingerprint": null,
+      "fingerprint_scope": null,
+      "engine_version": null,
+      "transformer_thermal_ageing": "NOT_EVALUATED"
+    }
+  },
+  {
+    "scenario": "centralized",
+    "policy": "midpoint",
+    "validity": "ASSUMED_EQ4_SENSITIVITY_NOT_CALIBRATED",
+    "hours": 8760.0,
+    "transformer_thermal_ageing": "THERMAL_AGEING_NOT_EVALUATED",
+    "native_reliability": {
+      "status": "ZONE_ONLY",
+      "source": "DSS compiled explicit properties (AltDSS Obj_ToJSON)",
+      "horizon": "annual",
+      "assume_restoration": false,
+      "zone": {
+        "meter": "research",
+        "customers": 15,
+        "saidi_hours_per_customer_year": 0.4809102732072437,
+        "saifi_interruptions_per_customer_year": 0.15830342440241457
+      },
+      "zones": [
+        {
+          "meter": "research",
+          "customers": 15,
+          "saidi_hours_per_customer_year": 0.4809102732072437,
+          "saifi_interruptions_per_customer_year": 0.15830342440241457
+        }
+      ],
+      "reason": null,
+      "missing": [],
+      "parameters": [
+        {
+          "element": "Line.650632",
+          "fault_rate": 1.8939581519389096e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632670",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.670671",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671680",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632633",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632645",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.645646",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.692675",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671684",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684611",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684652",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671692",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Transformer.sub",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.xfm1",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.research_reg",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        }
+      ],
+      "provenance": "caller_supplied_override",
+      "model_fingerprint": null,
+      "fingerprint_scope": null,
+      "engine_version": null,
+      "transformer_thermal_ageing": "NOT_EVALUATED"
+    }
+  },
+  {
+    "scenario": "centralized",
+    "policy": "maximum",
+    "validity": "ASSUMED_EQ4_SENSITIVITY_NOT_CALIBRATED",
+    "hours": 8760.0,
+    "transformer_thermal_ageing": "THERMAL_AGEING_NOT_EVALUATED",
+    "native_reliability": {
+      "status": "ZONE_ONLY",
+      "source": "DSS compiled explicit properties (AltDSS Obj_ToJSON)",
+      "horizon": "annual",
+      "assume_restoration": false,
+      "zone": {
+        "meter": "research",
+        "customers": 15,
+        "saidi_hours_per_customer_year": 0.4809106297997095,
+        "saifi_interruptions_per_customer_year": 0.15830354326656976
+      },
+      "zones": [
+        {
+          "meter": "research",
+          "customers": 15,
+          "saidi_hours_per_customer_year": 0.4809106297997095,
+          "saifi_interruptions_per_customer_year": 0.15830354326656976
+        }
+      ],
+      "reason": null,
+      "missing": [],
+      "parameters": [
+        {
+          "element": "Line.650632",
+          "fault_rate": 1.8939640951466723e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632670",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.670671",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671680",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632633",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.632645",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.645646",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.692675",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671684",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684611",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.684652",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Line.671692",
+          "fault_rate": 1.893939393939394e-05,
+          "repair_hours": 3.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/ft/year"
+        },
+        {
+          "element": "Transformer.sub",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.xfm1",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        },
+        {
+          "element": "Transformer.research_reg",
+          "fault_rate": 0.001,
+          "repair_hours": 5.0,
+          "permanent_percent": 100.0,
+          "fault_rate_unit": "failures/equipment/year"
+        }
+      ],
+      "provenance": "caller_supplied_override",
+      "model_fingerprint": null,
+      "fingerprint_scope": null,
+      "engine_version": null,
+      "transformer_thermal_ageing": "NOT_EVALUATED"
+    }
+  }
+]

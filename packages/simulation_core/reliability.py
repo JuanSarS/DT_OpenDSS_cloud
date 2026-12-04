@@ -1,6 +1,7 @@
 """Native annual reliability; defaults are never certified as feeder data."""
 
 import json
+import math
 
 from packages.contracts.reliability import (
     MeterZone,
@@ -29,6 +30,12 @@ def model_reliability_inputs(ctx):
                 if field.casefold() not in explicit:
                     missing.append({"element": obj.FullName(), "field": field, "expected_unit": expected,
                                         "source_file": None, "reason": "Not explicitly declared in compiled model"})
+                else:
+                    value = float(getattr(obj, field))
+                    valid = math.isfinite(value) and (value >= 0 if field == "FaultRate" else value > 0 if field == "Repair" else 0 <= value <= 100)
+                    if not valid:
+                        missing.append({"element": obj.FullName(), "field": field, "expected_unit": expected,
+                                        "source_file": None, "reason": "Invalid explicit reliability parameter"})
             assets.append({"element": obj.FullName(), "fault_rate": float(obj.FaultRate),
                                "repair_hours": float(obj.Repair), "permanent_percent": float(obj.pctPerm)})
     for load in ctx.Load:
