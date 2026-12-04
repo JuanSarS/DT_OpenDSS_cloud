@@ -8,6 +8,7 @@ data/runtime/
 .idea/
 .vscode/
 secrets/local/*
+secrets/aws/*
 !secrets/local/.gitkeep
 !secrets/README.md
 docs/evidence
