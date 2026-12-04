@@ -1,0 +1,77 @@
+{
+  "checked_at": "2026-12-04T07:47:13.256862+00:00",
+  "mode": "AWS_READ_ONLY",
+  "identity": "PASS; account/ARN omitted",
+  "stack": "opendss-thesis-main",
+  "stack_status": "CREATE_COMPLETE",
+  "public_origin": "https://d25wustiq9433y.cloudfront.net",
+  "region": "us-east-2",
+  "services": [
+    {
+      "name": "opendss-thesis-api",
+      "desired": 1,
+      "running": 1,
+      "pending": 0,
+      "task_definition": "opendss-thesis-api-manager:13",
+      "stable": true,
+      "images": [
+        {
+          "container": "api-manager",
+          "repository_tag": "opendss-thesis-api-manager:f55c582",
+          "git_tag_reference": "f55c582",
+          "ecr_digest": "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e",
+          "running_digests": [
+            "sha256:13c71e44a2e5eda43bf8c20128b0c67431cc7cf2dbf08fd70006c54b6f569a2e"
+          ],
+          "digest_matches": true
+        }
+      ]
+    },
+    {
+      "name": "opendss-thesis-worker",
+      "desired": 3,
+      "running": 3,
+      "pending": 0,
+      "task_definition": "opendss-thesis-simulation-worker:12",
+      "stable": true,
+      "images": [
+        {
+          "container": "simulation-worker",
+          "repository_tag": "opendss-thesis-simulation-worker:f55c582",
+          "git_tag_reference": "f55c582",
+          "ecr_digest": "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+          "running_digests": [
+            "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+            "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee",
+            "sha256:e93704d7f475029460575b5e3e6c948a5cd09edcef86cb39961481c8223d94ee"
+          ],
+          "digest_matches": true
+        }
+      ]
+    }
+  ],
+  "health": {
+    "http": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "openapi_http": 200,
+  "research_routes": {
+    "capabilities": true,
+    "model/preflight": true,
+    "storage/state": true,
+    "reliability/scenarios": true,
+    "scenario-status/{job_id}": true,
+    "asset-series/{job_id}": true
+  },
+  "local_deploy_manifest": {
+    "path": "docs\\evidence\\deployments\\20261204T062910Z\\deploy_manifest.json",
+    "sha256": "45cf7666634b21a282a056a47cf410613c6094324da840d5f4b2be7a1e1307bc",
+    "git_sha_reference": "f55c582",
+    "origin_matches": true,
+    "not_sufficient_alone": true
+  },
+  "sha_scope": "ECS active task definition + actual running image digests compared with ECR tag; Git tag is deployment reference, not source attestation",
+  "status": "PASS"
+}
