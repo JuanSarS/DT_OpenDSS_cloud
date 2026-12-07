@@ -3,7 +3,8 @@ param(
     [string]$Region = "us-east-2",
     [string]$Profile = "opendss-deployer",
     [string]$ProjectName = "opendss-thesis",
-    [string]$Username = "admin"
+    [string]$Username = "admin",
+    [string]$PythonExe = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -15,6 +16,34 @@ $Root = (
 ).Path
 
 Set-Location $Root
+
+# Validate before AWS lookups/password prompts. Never depend on Codex's runtime.
+if (-not $PythonExe) {
+    $candidates = @(
+        (Join-Path $Root '.venv\Scripts\python.exe'),
+        (Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps\python3.13.exe')
+    )
+    foreach ($name in @('python3.13', 'python', 'py')) {
+        $cmd = Get-Command $name -ErrorAction SilentlyContinue
+        if ($cmd) { $candidates += $cmd.Source }
+    }
+    foreach ($candidate in $candidates | Select-Object -Unique) {
+        if (-not (Test-Path -LiteralPath $candidate)) { continue }
+        try {
+            $probe = & $candidate -c 'import sys; assert sys.version_info >= (3,11); assert "OpenAI.Codex" not in sys.base_prefix; import httpx,websockets' 2>&1
+            if ($LASTEXITCODE -eq 0) { $PythonExe = $candidate; break }
+        } catch {
+            # An obsolete venv must not prevent testing the next local interpreter.
+            continue
+        }
+    }
+}
+if (-not $PythonExe) {
+    throw 'No hay Python local funcional con httpx/websockets. Use -PythonExe <ruta a Python 3.11+ de su PC>.'
+}
+if (-not (Test-Path -LiteralPath $PythonExe)) { throw 'La ruta -PythonExe no existe.' }
+& $PythonExe -c 'import sys; assert sys.version_info >= (3,11); assert "OpenAI.Codex" not in sys.base_prefix; import httpx,websockets; print("Python local:",sys.executable,"Base:",sys.base_prefix)'
+if ($LASTEXITCODE -ne 0) { throw 'Python indicado invalido, dependencias ausentes o entorno virtual roto.' }
 
 $MainStack = "$ProjectName-main"
 
@@ -138,28 +167,28 @@ try {
     # CloudFront usa un certificado publico confiado por el sistema.
     # No se pasa --ca-cert; ese parametro se reserva para Caddy local.
     Run-Step "Snapshot + WSS" {
-        python `
+        & $PythonExe `
             .\scripts\smoke_test.py `
             --base-url $BaseUrl `
             --username $Username
     } "01_snapshot_wss.log"
 
     Run-Step "QSTS REST" {
-        python `
+        & $PythonExe `
             .\scripts\qsts_api_smoke.py `
             --base-url $BaseUrl `
             --username $Username
     } "02_qsts_rest.log"
 
     Run-Step "QSTS WSS" {
-        python `
+        & $PythonExe `
             .\scripts\qsts_ws_smoke.py `
             --base-url $BaseUrl `
             --username $Username
     } "03_qsts_wss.log"
 
     Run-Step "IEEE8500" {
-        python `
+        & $PythonExe `
             .\scripts\ieee8500_api_smoke.py `
             --base-url $BaseUrl `
             --username $Username

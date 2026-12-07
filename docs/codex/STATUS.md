@@ -97,3 +97,38 @@ El usuario aceptó la corrección antes de iniciar la implementación interactiv
 # Estado de continuidad — 2026-12-03
 
 Rama `codex/motor-opendss-confiabilidad`, base `661d325`. Cambios locales sin commit: evaluación nativa zonal de fixture, telemetría opcional de líneas, historial de estrés, consigna de Storage y rutas interactivas; compatibilidad de nombres reservados con Python 3.12. Regresión local: 101 passed, 1 warning. Ver `docs/reliability/VALIDACION.md` y `LIMITACIONES.md` para alcance y pendientes. No se ejecutaron acciones AWS ni push.
+
+## 2026-12-06 · Caso C y Python del PC
+
+Ruta real `C:\Universidad\Monitoria\DT_OpenDSS_cloud`, base
+`bc67255e8d7632a00f40bfc8aa8a8f2e33b84356`; rama local
+`codex/caso-c-python-local`. La copia inicial estaba limpia. No hay commit ni push.
+
+`scripts/smoke_cloud.ps1` acepta `-PythonExe` y valida Python 3.11+, httpx y
+websockets antes de AWS/contraseña. Rechaza una base `OpenAI.Codex` y continúa
+buscando si encuentra un venv obsoleto. Las cuatro invocaciones usan el intérprete
+validado. Se reprodujo el defecto: `.venv/pyvenv.cfg` apunta a una versión interna
+de Codex ausente. Se conserva ese entorno y no se repara con rutas internas nuevas.
+La resolución automática se probó con ese venv presente: eligió el Python 3.13.14
+de Microsoft Store instalado para el usuario. También se comprobó sintaxis PowerShell.
+
+El nuevo entorno local separado está en
+`C:\Universidad\Maestria\DERMS_TKG\.venv-case-c`, con versiones fijadas en el otro
+repositorio. Se ejecutaron con ese Python: regresión motor **111 passed**,
+Snapshot+WSS **PASS**, QSTS REST **288/288 convergentes**, QSTS WSS **3/3 PASS**.
+No se modificaron el motor numérico, contratos, modelos ni evidencia D1/D2/D3.
+
+Se verificó la URL del manifiesto más reciente y después las imágenes/digests
+activos con `scripts/check_opendss_aws_readonly.py`: **PASS**, solo lectura.
+No hubo despliegue, cambios AWS, instalación global ni cambios de dependencias del
+repositorio. El JSON local del cliente DERMS tenía URL vacía y se completó sin
+imprimir ni cambiar credenciales.
+
+Caso C remoto sobre `research_ieee13`: nueve trabajos de 8760 pasos, resultados en
+`C:\Universidad\Maestria\DERMS_TKG\results\research_case_c\20261207T001431Z_e3032c47`.
+Las cinco candidatas admisibles convergieron; ninguna satisface todos los límites
+físicos. Selección `NO_FEASIBLE_CANDIDATE`. La prueba analítica real dio SAIFI=0.3,
+SAIDI=0.8 y pasó invariancia BESS con tasas fijas. Se mantienen tasas como sensibilidad
+no calibrada; la política desplegada tiene discontinuidad entre bins 0–10% y 10–30%
+para LOW/NOMINAL. No se cambia esa política silenciosamente ni se afirma beneficio
+operativo admisible. La auditoría y reproducción están en `DERMS_TKG/docs/research_case_c/`.
